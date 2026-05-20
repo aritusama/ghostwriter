@@ -1,0 +1,41 @@
+{
+  "name": "ghostwriter",
+  "version": "0.1.0",
+  "description": "Writing-quality and editorial workflow skills for durable content and communication artifacts.",
+  "author": {
+    "name": "aritusama",
+    "url": "https://github.com/aritusama"
+  },
+  "homepage": "https://github.com/aritusama/ghostwriter",
+  "repository": "https://github.com/aritusama/ghostwriter",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "copyediting",
+    "content",
+    "ghostwriting",
+    "verification"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ghostwriter",
+    "shortDescription": "Write, edit, verify, and onboard durable text streams.",
+    "longDescription": "A modular writing system for producing clear, source-respecting, audience-fit content and communication artifacts. Includes stream onboarding, piece folders, source packets, planning, verification, copyediting, and post-edit learning.",
+    "developerName": "aritusama",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/aritusama/ghostwriter",
+    "defaultPrompt": [
+      "Draft a source-aware article",
+      "Copyedit this text",
+      "Onboard a writing stream"
+    ],
+    "brandColor": "#111827",
+    "screenshots": []
+  }
+}
+
