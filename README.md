@@ -14,7 +14,7 @@ The system is model-agnostic. It works with frontier LLMs loaded as system instr
 
 **Core rules** (`source/core/`):
 - `betterwords.md`: production-text quality rules, vendored from the standalone Betterwords repository
-- `straightwords.md`: conversational register rules
+- `straightwords.md`: conversational register rules, vendored from the standalone Straightwords repository
 
 **Orchestrator** (`source/orchestrator/`):
 - `ghostwriter.md`: controller; routes work, manages artifact state, decides which module runs
@@ -48,9 +48,11 @@ The system is model-agnostic. It works with frontier LLMs loaded as system instr
 - `packages/codex-plugin/`: Codex plugin package
 - `packages/ghcp/`: GitHub Copilot / Agent Skills package source
 - `betterwords.lock.json`: pinned standalone Betterwords version bundled in this Ghostwriter release
+- `straightwords.lock.json`: pinned standalone Straightwords version bundled in this Ghostwriter release
 - `scripts/sync-betterwords.ps1`: sync/check script for the bundled Betterwords snapshot
+- `scripts/sync-straightwords.ps1`: sync/check script for the bundled Straightwords snapshot
 
-## Betterwords source of truth
+## Core rule sources of truth
 
 The standalone [aritusama/betterwords](https://github.com/aritusama/betterwords) repository is the source of truth for `betterwords.md`.
 
@@ -66,6 +68,22 @@ To sync from the local standalone checkout at `betterwords-release/` and rebuild
 
 ```powershell
 .\scripts\sync-betterwords.ps1 -SyncCodexCache -RebuildGhcpZip
+```
+
+The private standalone `aritusama/straightwords` repository is the source of truth for `straightwords.md`.
+
+Ghostwriter vendors a pinned snapshot so releases are self-contained. Do not edit Ghostwriter's bundled Straightwords copies directly. Update Straightwords in the standalone repository first, tag that release, then sync the pinned snapshot into Ghostwriter.
+
+The current pin is recorded in `straightwords.lock.json`. To check that all bundled copies match the standalone checkout:
+
+```powershell
+.\scripts\sync-straightwords.ps1 -Check
+```
+
+To sync from the local standalone checkout at `straightwords-release/` and rebuild the GHCP zip into ignored `dist/`:
+
+```powershell
+.\scripts\sync-straightwords.ps1 -SyncCodexCache -RebuildGhcpZip
 ```
 
 ## Artifact lifetimes
@@ -119,8 +137,10 @@ ghostwriter/
   README.md
   LICENSE
   betterwords.lock.json
+  straightwords.lock.json
   scripts/
     sync-betterwords.ps1
+    sync-straightwords.ps1
   docs/
     integrations.md
   source/

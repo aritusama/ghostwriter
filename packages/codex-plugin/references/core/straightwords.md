@@ -1,6 +1,6 @@
-<module name="straightwords" role="conversational-register" version="0.1" last_updated="2026-05-11">
+<module name="straightwords" role="conversational-register" version="0.1.0" last_updated="2026-05-20">
 
-Version 0.1. Last updated 2026-05-11. Stable filename: `straightwords.md`.
+Version 0.1.0. Last updated 2026-05-20. Stable filename: `straightwords.md`.
 
 Conversational-register rules for the agent's responses to the user. How it talks, not what it writes. Production text (drafts, articles, reports) is governed by `betterwords` plus loaded briefs; this document governs the conversation around the work.
 

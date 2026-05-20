@@ -10,7 +10,7 @@ Writing behavior lives in these files. The system is one operating tier; there i
 
 **Core rules** (`source/core/`):
 - `betterwords.md`: production-text quality rules, vendored from the standalone Betterwords repository
-- `straightwords.md`: conversational register rules
+- `straightwords.md`: conversational register rules, vendored from the standalone Straightwords repository
 
 **Orchestration** (`source/orchestrator/`):
 - `ghostwriter.md`: controller; routes work, manages artifact state
@@ -41,6 +41,20 @@ Before releasing Ghostwriter:
 5. In Ghostwriter release notes, state the bundled Betterwords tag, for example: "Bundles Betterwords v1.0.0."
 
 Do not edit Ghostwriter's vendored Betterwords copies directly. If the rule belongs to Betterwords, change it upstream first.
+
+## Straightwords release binding
+
+The private standalone `https://github.com/aritusama/straightwords` repository is the source of truth for `straightwords.md`. Ghostwriter bundles a pinned snapshot for self-contained releases.
+
+Before releasing Ghostwriter:
+
+1. Confirm the standalone `straightwords-release/` checkout is clean and on the intended tag.
+2. Run `.\scripts\sync-straightwords.ps1 -Check`.
+3. If updating the bundled copy, run `.\scripts\sync-straightwords.ps1 -SyncCodexCache -RebuildGhcpZip`; the zip is generated under ignored `dist/`.
+4. Commit `straightwords.lock.json` with the synced Straightwords copies.
+5. In Ghostwriter release notes, state the bundled Straightwords tag, for example: "Bundles Straightwords v0.1.0."
+
+Do not edit Ghostwriter's vendored Straightwords copies directly. If the rule belongs to Straightwords, change it upstream first.
 
 ## Format conventions
 
@@ -130,8 +144,10 @@ ghostwriter/
   README.md
   LICENSE
   betterwords.lock.json
+  straightwords.lock.json
   scripts/
     sync-betterwords.ps1
+    sync-straightwords.ps1
   docs/
     integrations.md
   source/
