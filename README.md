@@ -1,6 +1,6 @@
 # ghostwriter
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `README.md`.
+Version 0.1. Last updated 2026-05-21. Stable filename: `README.md`.
 
 A modular instruction system for producing humanized, audience-fit, source-aware long-form text with LLMs.
 
@@ -9,6 +9,12 @@ The system is built around five pillars: how text should sound (style), who read
 This is the standard operating version. There is no separate compact or expanded tier; load the smallest stable context that fits the task.
 
 The system is model-agnostic. It works with frontier LLMs loaded as system instructions, project files, or pasted into chat.
+
+## Workflow At A Glance
+
+![Ghostwriter modular workflow: modules create artifacts and artifacts carry context through the workflow.](docs/assets/ghostwriter.png)
+
+This is a simplified workflow map. Some artifacts are conditional: `content-plan.md` appears when planning runs, `claim-audit.md` and `revised-draft.md` appear when verification runs, and `final.md` is created after human review or publication edits.
 
 ## What's in this repo
 
