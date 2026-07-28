@@ -1,6 +1,6 @@
-<!-- <artifact type="verification-handoff" state="piece" version="0.1" last_updated="2026-05-20"> -->
+<!-- <artifact type="verification-handoff" state="piece" version="0.1" last_updated="2026-07-17"> -->
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `verification-handoff-template.md`.
+Version 0.1. Last updated 2026-07-17. Stable filename: `verification-handoff-template.md`.
 
 Package compiled by `ghostwriter-draft` for `ghostwriter-verify`. Useful when verify runs in a separate session from drafting; lightweight or skipped when running in the same session.
 
@@ -30,8 +30,13 @@ Piece artifact. Update if the draft changes materially before verification.
 
 <!-- <draft_reference required="true"> -->
 ## Draft reference
-[Paste draft, link to draft file, or identify draft version.]
+[Paste draft, link to draft file, or identify draft version. For the sibling audit workflow, record the frozen draft path/version and SHA-256 when available.]
 <!-- </draft_reference> -->
+
+<!-- <verification_phase required="false"> -->
+## Verification phase
+[Standard repair flow / Audit-only sibling pass / Re-verification after consolidated rewrite / Re-verification after copyedit.]
+<!-- </verification_phase> -->
 
 <!-- <source_packet_reference required="true"> -->
 ## Source packet reference

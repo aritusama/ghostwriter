@@ -1,10 +1,10 @@
 # ghostwriter
 
-Version 0.1. Last updated 2026-05-21. Stable filename: `README.md`.
+Version 0.1. Last updated 2026-07-28. Stable filename: `README.md`.
 
 A modular instruction system for producing humanized, audience-fit, source-aware long-form text with LLMs.
 
-The system is built around five pillars: how text should sound (style), who reads it (audience), what shape it takes (format), what evidence backs it (sources), and what gets learned from each cycle (learnings). A controller (`ghostwriter.md`) routes work between modules. Two underlying rule sets (`betterwords.md` for production text, `straightwords.md` for conversation) govern quality at the sentence level.
+The system is built around five pillars: how text should sound (style), who reads it (audience), what shape it takes (format), what evidence backs it (sources), and what gets learned from each cycle (learnings). Brand-sensitive streams can also use native brand context, claims policy, workflow recipes, independent editorial audits, final QA gates, and human sign-off. A controller (`ghostwriter.md`) routes work between modules. Two underlying rule sets (`betterwords.md` for production text, `straightwords.md` for conversation) govern quality at the sentence level.
 
 This is the standard operating version. There is no separate compact or expanded tier; load the smallest stable context that fits the task.
 
@@ -14,7 +14,7 @@ The system is model-agnostic. It works with frontier LLMs loaded as system instr
 
 ![Ghostwriter modular workflow: modules create artifacts and artifacts carry context through the workflow.](docs/assets/ghostwriter.png)
 
-This is a simplified workflow map. Some artifacts are conditional: `content-plan.md` appears when planning runs, `claim-audit.md` and `revised-draft.md` appear when verification runs, and `final.md` is created after human review or publication edits.
+This is a simplified workflow map. Some artifacts are conditional: `content-plan.md` appears when planning runs; `craft-audit.md`, `domain-audit.md`, `skeptic-audit.md`, and `revision-brief.md` appear when the independent editorial-audit workflow runs; `claim-audit.md` appears when verification runs. Machine QA produces Final candidate. `final.md` is created only after explicit human sign-off on the exact candidate.
 
 ## What's in this repo
 
@@ -29,25 +29,38 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 - `ghostwriter-style.md`: builds stream-level `style.md`
 - `ghostwriter-audience.md`: builds stream-level `audience.md`
 - `ghostwriter-format.md`: builds stream-level `format.md`
+- `ghostwriter-brand.md`: builds stream-level `brand-context.md` and `claims-policy.md`
+- `ghostwriter-workflow.md`: builds reusable stream-level workflow recipes
 - `ghostwriter-sources.md`: builds per-piece `source-packet.md`
 - `ghostwriter-plan.md`: builds per-piece `content-plan.md`
 - `ghostwriter-draft.md`: produces production-text draft
 - `ghostwriter-verify.md`: audits claims against the source packet
+- `ghostwriter-editorial-audit.md`: runs isolated Craft, Domain, and Skeptic audits and consolidates them into one revision brief
 - `ghostwriter-copyedit.md`: line-edits and copyedits the draft
+- `ghostwriter-qa.md`: runs machine quality gates, marks Final candidate, and records human sign-off before `final.md`
 - `ghosteditor.md`: post-edit learning loop
 
 **Templates** (`source/templates/`):
 - `stream-manifest-template.md`: registry of active artifacts for a stream
 - `style-brief-template.md`, `audience-brief-template.md`, `format-brief-template.md`: stream-level briefs
+- `brand-context-template.md`, `claims-policy-template.md`: stream-level brand and claim constraints
+- `workflow-recipe-template.md`: reusable stream-level workflow recipes
 - `learnings-template.md`: approved learnings from edit cycles
 - `corpus-readme-template.md`: inventory for large stream corpora kept outside briefs
 - `source-policy-template.md`: optional stream-level source rules
 - `source-packet-template.md`, `content-plan-template.md`: per-piece work artifacts
 - `verification-handoff-template.md`, `claim-audit-template.md`: verify-module artifacts
+- `editorial-lens-audit-template.md`, `revision-brief-template.md`: isolated lens and audit-consolidation artifacts
 - `copyedit-report-template.md`: copyedit-module artifact
+- `qa-report-template.md`: final QA gate artifact
 - `piece-learnings-template.md`: piece-local learning candidates before stream-level approval
 - `illustrations-suggestions-template.md`: visual placeholders and external illustration tasks
 - `metrics-template.md`: measured character and word counts
+
+**Workflow recipes** (`source/workflows/`):
+- `article-workflow.md`: default source-aware article workflow
+- `social-post-workflow.md`: default social post workflow
+- `product-email-workflow.md`: default product email workflow
 
 **Deployment:**
 - `docs/integrations.md`: how to load the system on different platforms
@@ -97,8 +110,8 @@ To sync from the local standalone checkout at `straightwords-release/` and rebui
 The system uses four artifact levels. Understanding these is the fastest way to use the system correctly.
 
 - **Global**: stable across all streams. `betterwords.md`, `straightwords.md`, `ghostwriter.md`, module files.
-- **Stream**: durable for a recurring stream of work (a publication, channel, product line, client). Default is one project = one stream. `stream-manifest.md`, `style.md`, `audience.md`, `format.md`, `learnings.md`, optionally `source-policy.md`, plus `corpus/` and `pieces/`.
-- **Piece**: created for one specific piece inside the stream. `source-packet.md`, `content-plan.md`, `draft.md`, `verification-handoff.md`, `claim-audit.md`, `revised-draft.md`, `edited-draft.md`, `copyedit-report.md`, `final.md`, `piece-learnings.md`, `illustrations-suggestions.md`, `metrics.md`.
+- **Stream**: durable for a recurring stream of work (a publication, channel, product line, client). Default is one project = one stream. `stream-manifest.md`, `style.md`, `audience.md`, `format.md`, optionally `brand-context.md`, `claims-policy.md`, `source-policy.md`, `workflows/`, plus `learnings.md`, `corpus/`, and `pieces/`.
+- **Piece**: created for one specific piece inside the stream. `source-packet.md`, `content-plan.md`, `draft.md`, `verification-handoff.md`, `claim-audit.md`, `craft-audit.md`, `domain-audit.md`, `skeptic-audit.md`, `revision-brief.md`, `revised-draft.md`, `edited-draft.md`, `copyedit-report.md`, `qa-report.md`, `final.md`, `piece-learnings.md`, `illustrations-suggestions.md`, `metrics.md`.
 - **Session**: temporary, doesn't persist. Current task, one-off overrides, working assumptions.
 
 A user with three streams of work has three sets of stream artifacts. Each new piece gets its own piece artifacts; the stream artifacts are reused.
@@ -114,6 +127,11 @@ A user with three streams of work has three sets of stream artifacts. Each new p
 
 If the difference is real, continue. If not, file the system and move on.
 
+**Running a lightweight Betterwords audit:**
+
+1. Load only `betterwords.md` or the Betterwords skill when no stream, source, or QA workflow is needed.
+2. Ask for Audit mode. Findings quote the exact excerpt, cite the rule and named pattern, explain the problem, and propose a concise correction. The audit does not rewrite unless asked and does not infer human or model authorship.
+
 **Onboarding a recurring stream:**
 
 1. Load `betterwords.md`, `straightwords.md`, `ghostwriter.md`, and `ghostwriter-style.md` / `ghostwriter-audience.md` / `ghostwriter-format.md`.
@@ -122,12 +140,29 @@ If the difference is real, continue. If not, file the system and move on.
 4. The orchestrator routes to each module; each module produces its brief using the template.
 5. Save the briefs as stream artifacts. Large scans or archives go in `corpus/`, with only distilled rules copied into briefs.
 
+**Onboarding a brand or product stream:**
+
+1. Load `betterwords.md`, `straightwords.md`, `ghostwriter.md`, and `ghostwriter-brand.md`.
+2. Provide product pages, messaging docs, sales decks, FAQs, approved boilerplate, proof points, and any legal or claim rules.
+3. The brand module produces `brand-context.md` and `claims-policy.md`.
+4. Use `ghostwriter-workflow.md` when the stream needs repeatable recipes such as articles, social posts, or product emails.
+5. Save workflow recipes under `streams/[stream-name]/workflows/`.
+
 **Writing a new piece in an existing stream:**
 
-1. Load `betterwords.md`, `straightwords.md`, `ghostwriter.md`, the stream artifacts (`style.md`, `audience.md`, `format.md`, `learnings.md`).
+1. Load `betterwords.md`, `straightwords.md`, `ghostwriter.md`, the stream artifacts (`style.md`, `audience.md`, `format.md`, `learnings.md`, and if relevant `brand-context.md`, `claims-policy.md`, `source-policy.md`, workflow recipe).
 2. Create or select a numbered piece folder under `streams/[stream-name]/pieces/[0001_short label]/`.
-3. Load `ghostwriter-sources.md` and `ghostwriter-draft.md` for the active work.
-4. Provide the task and sources. Orchestrator routes through sources → plan (if needed) → draft → verify (if factual) → copyedit (if production quality is required). Stream work should be saved as Markdown artifacts in the piece folder, not only pasted into chat.
+3. Load `ghostwriter-sources.md` and `ghostwriter-draft.md` for the active work. Load `ghostwriter-editorial-audit.md` when the workflow requires the three independent lenses.
+4. Provide the task and sources. Creator-voice or personal-perspective pieces also need a human-supplied angle, notes, rough draft, firsthand observation, or explicit stance recorded in the task or plan. For audit-heavy prose, the orchestrator routes through sources -> plan -> frozen draft -> sibling claim/Craft/Domain/Skeptic audits -> consolidation -> one rewrite -> re-verification -> Light copyedit -> QA -> Final candidate -> human sign-off -> final. Stream work should be saved as Markdown artifacts in the piece folder, not only pasted into chat.
+
+**Running the independent editorial audit:**
+
+1. Freeze `draft.md`. Record a stable version identifier and SHA-256 when available.
+2. Open three separate fresh sessions from that same draft: Craft, Domain, and Skeptic. Launch them together when the platform supports parallel sessions. None may read another lens result.
+3. Run claim Audit-only verification as a fourth sibling when factual claims require it.
+4. After all required audits finish, open a consolidation session. Produce `revision-brief.md`.
+5. Open one rewrite session and produce `revised-draft.md`. Do not rewrite after each audit.
+6. Re-verify factual changes, run bounded Light copyedit, then QA. QA can mark Final candidate; an authorized human must approve the exact candidate before `final.md` is created. For public creator-voice work, approval follows manual line review and records that review basis.
 
 **Learning from edits:**
 
@@ -159,17 +194,24 @@ ghostwriter/
       ghostwriter-style.md
       ghostwriter-audience.md
       ghostwriter-format.md
+      ghostwriter-brand.md
+      ghostwriter-workflow.md
       ghostwriter-sources.md
       ghostwriter-plan.md
       ghostwriter-draft.md
       ghostwriter-verify.md
+      ghostwriter-editorial-audit.md
       ghostwriter-copyedit.md
+      ghostwriter-qa.md
       ghosteditor.md
     templates/
       stream-manifest-template.md
       style-brief-template.md
       audience-brief-template.md
       format-brief-template.md
+      brand-context-template.md
+      claims-policy-template.md
+      workflow-recipe-template.md
       learnings-template.md
       corpus-readme-template.md
       source-policy-template.md
@@ -177,10 +219,17 @@ ghostwriter/
       content-plan-template.md
       verification-handoff-template.md
       claim-audit-template.md
+      editorial-lens-audit-template.md
+      revision-brief-template.md
       copyedit-report-template.md
+      qa-report-template.md
       piece-learnings-template.md
       illustrations-suggestions-template.md
       metrics-template.md
+    workflows/
+      article-workflow.md
+      social-post-workflow.md
+      product-email-workflow.md
   packages/
     codex-plugin/
     ghcp/
@@ -198,6 +247,8 @@ streams/
     style.md
     audience.md
     format.md
+    brand-context.md           # optional, for brand/product streams
+    claims-policy.md           # optional, for claim-sensitive streams
     learnings.md
     source-policy.md       # optional
     corpus/
@@ -206,6 +257,8 @@ streams/
       processed/
       indexes/
       archives/
+    workflows/
+      [recipe-name].md
     pieces/
       [0001_short label]/
         source-packet.md
@@ -213,9 +266,14 @@ streams/
         draft.md
         verification-handoff.md
         claim-audit.md          # if verification ran
-        revised-draft.md        # if claim repairs applied
+        craft-audit.md          # if independent editorial audit ran
+        domain-audit.md         # if independent editorial audit ran
+        skeptic-audit.md        # if independent editorial audit ran
+        revision-brief.md       # consolidated audit instructions
+        revised-draft.md        # one consolidated rewrite or targeted repair
         edited-draft.md         # if copyedit ran
         copyedit-report.md      # if copyedit ran
+        qa-report.md            # if final QA ran
         final.md
         piece-learnings.md
         illustrations-suggestions.md
@@ -249,15 +307,16 @@ All system files use stable filenames (e.g., `ghostwriter.md`, not `ghostwriter-
 When loading the system into a platform that supports persistent instructions:
 
 1. `betterwords.md` and `straightwords.md` into instructions (high-priority, binding).
-2. `ghostwriter.md` orchestrator and relevant module files as project files.
+2. `ghostwriter.md` orchestrator and relevant module files as project files. Keep each editorial lens in a separate fresh session; only the consolidation session loads all audit outputs.
 3. Stream artifacts for the active stream as project files.
-4. `learnings.md` for the active stream as a project file.
+4. `brand-context.md`, `claims-policy.md`, and workflow recipes for brand/product streams.
+5. `learnings.md` for the active stream as a project file.
 
 When pasting into chat, same order, one message at a time. See `docs/integrations.md` for platform-specific details.
 
 ## Token budget
 
-Loading all modules plus an onboarded stream with active learnings runs around 15,000-25,000 words. Frontier LLMs handle this comfortably. For Quick one-off tasks, load only `betterwords.md` + `straightwords.md` + `ghostwriter.md`; the orchestrator routes the rest.
+Loading all modules plus an onboarded stream with active learnings runs around 15,000-25,000 words. Frontier LLMs handle this comfortably. For a pure one-off draft, rewrite, line edit, or pattern audit, load only Betterwords. Load `straightwords.md` + `ghostwriter.md` when the task needs conversational rules, source handling, stream state, modules, or gates.
 
 ## Maintenance
 
@@ -265,6 +324,7 @@ Files change at different rates:
 
 - `source/core/`, `source/orchestrator/`, `source/modules/`, `source/templates/`: stable. Pull updates from the repo periodically.
 - Stream briefs (`style.md`, `audience.md`, `format.md`): medium. Refresh when voice shifts, audience changes, or format requirements evolve.
+- Brand and workflow artifacts (`brand-context.md`, `claims-policy.md`, `workflows/`): medium. Refresh when products, offers, proof points, positioning, legal rules, or recurring process steps change.
 - `piece-learnings.md`: active within one piece. It collects candidates from inline edits, manual Markdown edits, copyedit, verify, and post-edit comparison.
 - `learnings.md`: active at stream level. Updates only after approved promotion from piece learning or explicit durable instruction.
 
@@ -273,6 +333,8 @@ Stream briefs and learnings are user-owned. They never come from the repo.
 ## What this system is not
 
 Not a substitute for human editing. The final pass on consequential work should still go to a human reader.
+
+Machine QA does not create a final artifact. It produces Final candidate; `final.md` requires explicit human sign-off on the exact candidate.
 
 Not a guarantee of factual accuracy. The verify module reduces but does not eliminate the risk of confident-sounding wrong claims. For high-stakes factual work, verify against primary sources outside the LLM.
 

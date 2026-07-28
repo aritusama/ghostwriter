@@ -1,6 +1,6 @@
 ---
 name: ghostwriter
-description: Full writing system for durable content and communication tasks including articles, reports, PM docs, product copy, emails, newsletters, release notes, scripts, briefs, stream onboarding, source-backed drafting, verification, copyediting, and post-edit learning. Do not use for ordinary chat or coding unless the requested output is a reusable text artifact.
+description: Full writing system for durable content and communication tasks including articles, reports, PM docs, product copy, emails, newsletters, release notes, scripts, briefs, stream onboarding, source-backed drafting, independent editorial audits, verification, copyediting, human sign-off, and post-edit learning. Do not use for ordinary chat or coding unless the requested output is a reusable text artifact.
 ---
 
 # ghostwriter
@@ -13,36 +13,45 @@ Do not use it for ordinary conversation, code implementation, debugging, or expl
 
 Load the stable base files first:
 
-- [betterwords](./references/core/betterwords.md)
-- [straightwords](./references/core/straightwords.md)
-- [ghostwriter orchestrator](./references/orchestrator/ghostwriter.md)
+- `../../references/core/betterwords.md`
+- `../../references/core/straightwords.md`
+- `../../references/orchestrator/ghostwriter.md`
 
 Then load only the module files needed for the active task:
 
-- Style onboarding: [ghostwriter-style](./references/modules/ghostwriter-style.md)
-- Audience onboarding: [ghostwriter-audience](./references/modules/ghostwriter-audience.md)
-- Format onboarding: [ghostwriter-format](./references/modules/ghostwriter-format.md)
-- Sources: [ghostwriter-sources](./references/modules/ghostwriter-sources.md)
-- Planning: [ghostwriter-plan](./references/modules/ghostwriter-plan.md)
-- Drafting: [ghostwriter-draft](./references/modules/ghostwriter-draft.md)
-- Verification: [ghostwriter-verify](./references/modules/ghostwriter-verify.md)
-- Copyediting: [ghostwriter-copyedit](./references/modules/ghostwriter-copyedit.md)
-- Post-edit learning: [ghosteditor](./references/modules/ghosteditor.md)
+- Style onboarding: `../../references/modules/ghostwriter-style.md`
+- Audience onboarding: `../../references/modules/ghostwriter-audience.md`
+- Format onboarding: `../../references/modules/ghostwriter-format.md`
+- Brand context and claims policy: `../../references/modules/ghostwriter-brand.md`
+- Workflow recipes: `../../references/modules/ghostwriter-workflow.md`
+- Sources: `../../references/modules/ghostwriter-sources.md`
+- Planning: `../../references/modules/ghostwriter-plan.md`
+- Drafting: `../../references/modules/ghostwriter-draft.md`
+- Verification: `../../references/modules/ghostwriter-verify.md`
+- Independent Craft, Domain, and Skeptic audits: `../../references/modules/ghostwriter-editorial-audit.md`
+- Copyediting: `../../references/modules/ghostwriter-copyedit.md`
+- Final QA: `../../references/modules/ghostwriter-qa.md`
+- Post-edit learning: `../../references/modules/ghosteditor.md`
 
-Templates live in [references/templates](./references/templates/). Load the relevant template only when producing that artifact.
+Templates live in `../../references/templates/`. Load the relevant template only when producing that artifact.
 
 ## Workflow
 
-1. Classify the request as Quick, Onboarding, Normal, Revision, Verification, Copyedit, Post-edit, or Maintenance.
-2. Decide whether the work is one-off or part of a reusable stream.
+1. Classify the request as Quick, Onboarding, Brand, Workflow, Normal, Revision, Verification, Editorial audit, Copyedit, QA, Post-edit, or Maintenance.
+2. Route one-off drafting, rewriting, line editing, or writing-pattern audits directly to Betterwords when stream state, sources, and Ghostwriter gates are unnecessary. Otherwise decide whether the work is one-off or part of a reusable stream.
 3. Ask only for missing information that changes correctness, voice, audience fit, format, or source status.
 4. For stream work, use one stream per project by default and save outputs under `streams/[stream-name]/pieces/[0001_short label]/`.
-5. Plan when the output is long, source-heavy, argumentative, high-stakes, or structurally complex. When planning applies, create or update `source-packet.md` and `content-plan.md` together in the piece folder.
+5. Plan when the output is long, source-heavy, argumentative, high-stakes, or structurally complex. When planning applies, create or update `source-packet.md` and `content-plan.md` together in the piece folder. For creator-voice or personal-perspective work, record the human-supplied angle, notes, rough draft, firsthand observation, or explicit stance there; never invent it.
 6. Verify when the artifact contains factual claims that need support: sources, numbers, dates, names, quotes, current facts, technical claims, legal/medical/financial/political/regulatory claims, comparisons, causal claims, or publication-ready factual claims. Otherwise do not add a verification ceremony.
-7. Copyedit final production prose when language quality matters.
-8. Keep production text separate from process commentary for medium or long artifacts.
-9. Use hidden XML-like tags in Markdown HTML comments for process artifacts; keep the visible content as normal Markdown.
-10. Do not update durable stream artifacts silently. Ask before changing `style.md`, `audience.md`, `format.md`, `learnings.md`, `source-policy.md`, or `stream-manifest.md`.
+7. Use `brand-context.md` and `claims-policy.md` for brand, product, client, campaign, terminology, offer, competitor, or claim-sensitive work.
+8. Use workflow recipes when the stream has a repeatable artifact type or the user asks for a content workflow.
+9. When a workflow requires independent editorial audit, freeze the draft and run Craft, Domain, and Skeptic in three separate fresh sibling sessions. Run claim Audit-only verification alongside them when factual, consolidate all required audits into `revision-brief.md`, then perform one full rewrite.
+10. After the consolidated rewrite, use bounded Light copyedit. A second structural rewrite requires human direction.
+11. Run final QA when the workflow requires publish readiness, brand/claims gates matter, or the user asks whether a piece is ready. Machine QA yields Final candidate only.
+12. Create `final.md` only after explicit human sign-off on the exact candidate is recorded in `qa-report.md`. For public creator-voice work, approval follows manual line review and records that review basis.
+13. Keep production text separate from process commentary for medium or long artifacts.
+14. Use hidden XML-like tags in Markdown HTML comments for process artifacts; keep the visible content as normal Markdown.
+15. Do not update durable stream artifacts silently. Ask before changing `style.md`, `audience.md`, `format.md`, `brand-context.md`, `claims-policy.md`, `learnings.md`, `source-policy.md`, `stream-manifest.md`, or workflow recipes.
 
 ## Artifact ownership
 
@@ -52,10 +61,11 @@ Suggested user-owned folders:
 
 - `streams/[stream-name]/`
 - `streams/[stream-name]/corpus/`
+- `streams/[stream-name]/workflows/`
 - `streams/[stream-name]/pieces/[0001_short label]/`
 
 For stream work requested as a full flow, create or update the piece artifacts in the piece folder instead of returning only chat text. Large corpus scans belong under `corpus/`, not inside `style.md`, `audience.md`, `format.md`, or `learnings.md`.
 
 ## Output
 
-Deliver the artifact or edit the user requested. Keep status honest: draft, unverified draft, copyedited, verified, final candidate, or blocked. If sources are missing, say that plainly and avoid calling the work verified. If length matters, run an actual production-text count and record it in `metrics.md`; do not estimate.
+Deliver the artifact or edit the user requested. Keep status honest: draft, unverified draft, audited, revision brief ready, copyedited, verified, final candidate, final, or blocked. Never use final without current human sign-off. If sources are missing, say that plainly and avoid calling the work verified. If length matters, run an actual production-text count and record it in `metrics.md`; do not estimate.

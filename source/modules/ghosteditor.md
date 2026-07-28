@@ -1,6 +1,6 @@
-<module name="ghosteditor" role="post-edit-learner" version="0.1" last_updated="2026-05-20">
+<module name="ghosteditor" role="post-edit-learner" version="0.1" last_updated="2026-07-17">
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `ghosteditor.md`.
+Version 0.1. Last updated 2026-07-17. Stable filename: `ghosteditor.md`.
 
 Compares an LLM-generated draft with the human-edited final version. Captures piece-level learning signals in `piece-learnings.md`, proposes approved additions to stream-level `learnings.md`, and routes module-refresh signals when patterns are bigger than one piece. Does not rewrite the article.
 
@@ -17,7 +17,7 @@ Output is piece-level learning notes plus proposed additions to stream-level `le
 Required:
 - stream identifier
 - original LLM draft (the final LLM-produced version before human editing; for prose artifacts that went through `ghostwriter-copyedit`, this means `edited-draft.md`, not the pre-copyedit raw draft)
-- human-edited final
+- human-approved final; `final.md` must have current sign-off when the formal finalization workflow was used
 - existing `learnings.md` for the stream (or confirmation that none exists)
 - current piece folder if this is stream work
 
@@ -28,6 +28,7 @@ Useful:
 - editor identity (who made the edits)
 - editor notes about intent
 - publication status (was the edited final actually published?)
+- `qa-report.md` with human sign-off state when available
 - existing `piece-learnings.md`
 - inline edits from chat
 - manually edited Markdown diffs before copyedit
@@ -103,6 +104,7 @@ When a pattern fires, flag it with a refresh recommendation. Do not auto-refresh
 - Do not flatten conflicting editor preferences into a fake average.
 - Do not override source truth or verification status with style preferences from edits.
 - Do not use the final version as proof that every change was intentional. Some changes may be accidental, mood-driven, or compromise-driven.
+- Do not treat an unsigned Final candidate as a human-approved final.
 - Do not ignore user inline edits just because they arrived before the formal post-edit cycle.
 
 </guardrails>

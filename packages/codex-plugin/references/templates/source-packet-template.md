@@ -1,6 +1,6 @@
-<!-- <artifact type="source-packet" state="piece" version="0.1" last_updated="2026-05-20"> -->
+<!-- <artifact type="source-packet" state="piece" version="0.1" last_updated="2026-07-05"> -->
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `source-packet-template.md`.
+Version 0.1. Last updated 2026-07-05. Stable filename: `source-packet-template.md`.
 
 Per-piece evidence package. Turns source material into claim constraints for drafting and verification.
 
@@ -33,6 +33,11 @@ Piece artifact. Update during the session as new sources arrive. Do not convert 
 ## Related plan
 [Path/version of `content-plan.md`. Source packet and plan should be created or updated together when planning is applicable.]
 <!-- </related_plan> -->
+
+<!-- <brand_and_claim_policy_references required="false" condition="brand or claims policy applies"> -->
+## Brand and claim policy references
+[Path/version of `brand-context.md` and `claims-policy.md` used, with any stale or missing policy notes.]
+<!-- </brand_and_claim_policy_references> -->
 
 <!-- <corpus_references required="false" condition="stream corpus used"> -->
 ## Corpus references
@@ -68,6 +73,15 @@ Claims that may be used only with attribution or qualification.
   - Support: [source]
   - Drafting rule: attribute / qualify / avoid confident phrasing
 <!-- </weak_or_attributed_claims> -->
+
+<!-- <claims_policy_mapping required="false" condition="claims policy applies"> -->
+## Claims policy mapping
+
+| Policy claim | Policy status | Evidence in this packet | Drafting rule |
+|---|---|---|---|
+| [claim] | Approved evergreen / Approved source-bound / Approved with qualification / Attribution required / Verification required / Stale / Forbidden / Unknown | [source or gap] | [claim / qualify / attribute / avoid / block] |
+
+<!-- </claims_policy_mapping> -->
 
 <!-- <conflicting_evidence required="false" condition="conflicts exist"> -->
 ## Conflicting evidence

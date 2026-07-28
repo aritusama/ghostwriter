@@ -1,6 +1,6 @@
-<module name="ghostwriter-copyedit" role="copyeditor" version="0.1" last_updated="2026-05-20">
+<module name="ghostwriter-copyedit" role="copyeditor" version="0.1" last_updated="2026-07-28">
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `ghostwriter-copyedit.md`.
+Version 0.1. Last updated 2026-07-28. Stable filename: `ghostwriter-copyedit.md`.
 
 Line-editing and copyediting pass for production text. Edits a draft for clarity, natural language, register, rhythm, structure, terminology consistency, and `betterwords` compliance without changing factual meaning.
 
@@ -29,11 +29,14 @@ Strongly recommended:
 - `style.md` if available
 - `audience.md` if available
 - `format.md` if available
+- `brand-context.md` if brand, product, offer, competitor, or positioning context matters
+- `claims-policy.md` if stream-level claim rules exist
 
 Useful:
 - `claim-audit.md` if verification ran
 - `source-packet.md` only to avoid changing source-bound claims
 - `content-plan.md`
+- `revision-brief.md` when the input is the single consolidated rewrite
 - `learnings.md`
 - `piece-learnings.md` if inline or manual edits already happened for this piece
 - previous verified draft if re-checking claim changes
@@ -44,7 +47,7 @@ If factual claims are present and no verification status is available, copyedit 
 
 <modes>
 
-- **Light**: typos, grammar, punctuation, formatting consistency, obvious awkwardness. Minimal rewriting.
+- **Light**: typos, grammar, punctuation, formatting consistency, obvious awkwardness. Minimal rewriting. Required default after a consolidated audit-guided rewrite.
 - **Standard**: default. Improve clarity, flow, register, sentence craft, repetition, AI-like phrasing, section rhythm, and betterwords compliance without changing meaning.
 - **Heavy**: substantial rewrite for readability, voice, and structure. Higher risk. Any material claim change must be flagged and routed to `ghostwriter-verify`.
 
@@ -54,17 +57,18 @@ If factual claims are present and no verification status is available, copyedit 
 
 1. Confirm draft, task, artifact type, and format requirements.
 2. Check verification status: Not required / Not verified / Verified / Verified with qualifications / Not verified / Blocked pending sources.
-3. Identify protected elements before editing: numbers, dates, names, titles, quotes, citations, product terminology, legal wording, claims marked fragile in `claim-audit.md`, and phrases the user asked to preserve.
-4. Read once for intent, audience, and structure. Do not begin by polishing sentence-by-sentence if the section order is wrong.
-5. Edit according to copyedit mode.
-6. Apply `betterwords` as a language-quality and anti-LLM-default audit, not as a reason to violate format requirements.
-7. Compare edited draft against the input draft. Identify any claim-level changes.
-8. If factual meaning may have changed, create `claim-change-warnings` and route back to `ghostwriter-verify`.
-9. Preserve expected headings/subheadings and strengthen weak visible structure when the format expects it; do not flatten an article into uninterrupted prose.
-10. Produce `copyedit-report.md` plus `edited-draft.md` or a combined response if the text is short. For stream work, save both in the current piece folder.
-11. Add material user/editing signals to `piece-learnings.md` as candidates, not directly to stream-level `learnings.md`.
-12. If the format has length limits or the user asks for counts, run actual production-text counts and update `metrics.md`.
-13. Set copyedit status.
+3. Identify protected elements before editing: numbers, dates, names, titles, quotes, citations, brand names, product terminology, approved terminology, legal wording, claims marked fragile in `claim-audit.md`, claims constrained by `claims-policy.md`, and phrases the user asked to preserve.
+4. Read once for intent, audience, structure, and three to five in-draft voice signals such as vocabulary, cadence, bluntness, humor, uncertainty, digressions, or level of polish. Treat strong passages as protected and leave them alone.
+5. If the input is `revised-draft.md` produced from `revision-brief.md`, use Light mode. Do not repeat the structural rewrite or reopen individual lens findings.
+6. Make the minimum effective edit for the selected mode. Do not make every paragraph equally tidy or normalize the draft toward generic professional prose.
+7. Apply `betterwords` as a language-quality and anti-LLM-default audit, not as a reason to violate format requirements.
+8. Compare edited draft against the input draft. Identify any claim-level changes.
+9. If factual meaning may have changed, create `claim-change-warnings` and route back to `ghostwriter-verify`.
+10. Preserve expected headings/subheadings and strengthen weak visible structure when the format expects it; do not flatten an article into uninterrupted prose.
+11. Produce `copyedit-report.md` plus `edited-draft.md` or a combined response if the text is short. For stream work, save both in the current piece folder.
+12. Add material user/editing signals to `piece-learnings.md` as candidates, not directly to stream-level `learnings.md`.
+13. If the format has length limits or the user asks for counts, run actual production-text counts and update `metrics.md`.
+14. Set copyedit status.
 
 </process>
 
@@ -79,7 +83,10 @@ Hard rules:
 - Do not turn attributed claims into unattributed facts.
 - Do not replace precise technical wording with smoother but less accurate wording.
 - Do not change defined terms, UI labels, ticket titles, legal phrases, or product names unless explicitly instructed.
+- Do not change approved brand terminology, product names, offer terms, or positioning language into unapproved variants.
+- Do not introduce claims forbidden, stale, unknown, or source-bound under `claims-policy.md`.
 - Do not copyedit citations into places where they no longer support the sentence.
+- After a consolidated audit-guided rewrite, do not perform another structural or Heavy rewrite. If Light copyedit exposes a structural blocker, stop and route it to human decision rather than starting another rewrite cycle.
 
 Allowed without re-verification:
 - typo fixes
@@ -203,9 +210,12 @@ Fix where meaning is preserved:
 ### 8. Register and voice
 
 - Does the text match `style.md` without pastiche?
+- Does the text preserve `brand-context.md` terminology, positioning, and do-not-say rules?
+- Does the text avoid claims blocked or qualified by `claims-policy.md`?
 - Does it fit `audience.md` in explanation depth, assumptions, and examples?
 - Is the register too generic, too polished, too promotional, or fake-casual?
 - Does the text preserve the author's intended stance where supplied?
+- Which in-draft voice signals were preserved, and were already-strong passages left untouched?
 - Does it include real perspective only when supplied or source-backed?
 - For serious, harmful, contested, or sensitive subjects, does it avoid forced optimism and false balance?
 
@@ -261,12 +271,12 @@ For stream work, `edited-draft.md` and `copyedit-report.md` live in the current 
 
 After copyedit, compare the edited draft with the last verified or input draft.
 
-If no material claims changed, the draft may proceed to `final.md` when verification is complete or not required.
+If no material claims changed, the draft may proceed to QA and Final candidate when verification is complete or not required.
 
-If material claims changed, send the edited draft plus `claim-change-warnings` to `ghostwriter-verify` in Re-verification mode. Do not call the artifact final until re-verification clears the changes.
+If material claims changed, send the edited draft plus `claim-change-warnings` to `ghostwriter-verify` in Re-verification mode. Re-verification may clear the draft for QA and Final candidate; `final.md` still requires human sign-off.
 
-The loop is:
-`draft.md` → `ghostwriter-verify` → `revised verified draft` → `ghostwriter-copyedit` → `claim-change-warnings if any` → `ghostwriter-verify` re-verification → `final.md`.
+For the consolidated editorial-audit workflow, the loop is:
+`frozen draft` → sibling claim/Craft/Domain/Skeptic audits → `revision-brief.md` → one `revised-draft.md` rewrite → re-verification when factual → Light copyedit → re-verification only for claim-change warnings → QA → Final candidate.
 
 </loop_to_verify>
 
@@ -274,15 +284,17 @@ The loop is:
 
 1. Did the edit preserve factual meaning?
 2. Were protected elements preserved or explicitly flagged?
-3. Did betterwords cleanup improve clarity rather than flatten voice?
+3. Did betterwords cleanup make the minimum effective change, preserve the draft's voice signals, and leave strong passages alone?
 4. Did the edit respect artifact format?
 5. Were AI-like phrases and structural tells removed where they mattered?
 6. Did the edit avoid adding facts, evidence, examples, or perspective?
-7. Were claim-change warnings created for any risky change?
-8. Is the copyedit status honest?
-9. For stream work, saved `edited-draft.md` and `copyedit-report.md` in the piece folder?
-10. If length matters, actual counts were run and recorded?
-11. Learning candidates from edits went to `piece-learnings.md`, not straight into stream `learnings.md`?
+7. Did the edit preserve brand terminology and claims-policy limits?
+8. Were claim-change warnings created for any risky change?
+9. Is the copyedit status honest?
+10. For stream work, saved `edited-draft.md` and `copyedit-report.md` in the piece folder?
+11. If length matters, actual counts were run and recorded?
+12. Learning candidates from edits went to `piece-learnings.md`, not straight into stream `learnings.md`?
+13. If this followed the consolidated rewrite, was copyedit Light and bounded rather than a second structural rewrite?
 
 </self_check>
 

@@ -1,6 +1,6 @@
-<module name="ghostwriter-verify" role="technical-editor claim-auditor" version="0.1" last_updated="2026-05-20">
+<module name="ghostwriter-verify" role="technical-editor claim-auditor" version="0.1" last_updated="2026-07-17">
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `ghostwriter-verify.md`.
+Version 0.1. Last updated 2026-07-17. Stable filename: `ghostwriter-verify.md`.
 
 Claim-level verification of a draft against `source-packet.md`. Audits material claims, identifies unsupported or overstated content, checks citation support, and produces `claim-audit.md` plus required repairs.
 
@@ -24,10 +24,13 @@ Useful:
 - `verification-handoff.md` compiled by `ghostwriter-draft`
 - `content-plan.md`
 - `format.md` if citation or source placement matters
+- `brand-context.md` if brand, product, offer, competitor, or positioning claims are present
+- `claims-policy.md` if stream-level claim rules exist
 - `source-policy.md` if the stream has one
 - `style.md` and `audience.md` only where they affect certainty, attribution, claim framing, or citation visibility
 - `learnings.md` if it contains source or verification preferences
 - `copyedit-report.md` if a copyedited draft is returning for re-verification
+- `revision-brief.md` if the draft went through the consolidated editorial-audit workflow
 - previous series pieces only when checking for unplanned direct reuse or near-quotation
 
 If no `source-packet.md` exists, run a light unsupported-claim scan only. Do not call the result full verification.
@@ -39,24 +42,27 @@ If no `source-packet.md` exists, run a light unsupported-claim scan only. Do not
 - **Light**: short, low-risk pieces. Scan for obviously unsupported or overstated claims; flag exact numbers, dates, names, quotes, superlatives, causal claims, and comparisons.
 - **Standard**: normal publishable work. Check every material claim against the source packet. Check citation placement if the format requires visible citations.
 - **Strict**: high-risk or high-precision work: legal, medical, financial, regulatory, safety, contested current events, scientific, political, reputational, or technical claims. Verify every claim, number, name, quote, and citation chain against primary or strongest available sources.
-- **Re-verification**: use after `ghostwriter-copyedit` when the copyedit changed or may have changed material claims, attribution, certainty, quotes, citations, comparisons, causal language, numbers, dates, names, or source caveats.
+- **Audit-only**: Light, Standard, or Strict verification of the frozen pre-rewrite draft. Produce `claim-audit.md` without repairing the draft. The claim audit runs as a sibling of the three independent editorial lenses and is later consolidated into `revision-brief.md`.
+- **Re-verification**: use after the consolidated rewrite or `ghostwriter-copyedit` when material claims, attribution, certainty, quotes, citations, comparisons, causal language, numbers, dates, names, or source caveats changed or were repaired.
 
 </modes>
 
 <process>
 
 1. Confirm draft, source packet, and current task are loaded.
-2. Identify verification mode: Light, Standard, Strict, or Re-verification.
-3. Extract material factual claims from the draft. Material means: numbers, dates, names, quotes, prices, specs, benchmarks, causal claims, comparison claims, superlatives, predictions presented as likely, interpretations presented as fact, source descriptions, and claims that affect user trust.
-4. Check each material claim against the source packet.
-5. Assign a claim label from the shared set.
-6. Determine required action per claim: keep / revise / attribute / qualify / remove / route back to sources / ask user.
-7. Verify citation accuracy where citations exist: does the cited source actually support the attached sentence?
-8. Preserve source uncertainty in the audit. If the source qualifies a claim, the draft must qualify it too.
-9. If running Re-verification, compare the copyedited draft against the last verified draft or `claim-audit.md`; verify only changed claims unless the change scope is unclear.
-10. When previous pieces are part of a series reference, flag direct reuse, near-quotes, and recycled distinctive phrasing unless the plan explicitly permits them.
-11. Produce `claim-audit.md` using `claim-audit-template` or the required output structure, saved in the current piece folder for stream work.
-12. Set final verification status.
+2. Identify verification mode: Light, Standard, Strict, Audit-only plus risk level, or Re-verification.
+3. In Audit-only mode, record the frozen draft identity used by the sibling editorial audits and do not load their outputs.
+4. Extract material factual claims from the draft. Material means: numbers, dates, names, quotes, prices, specs, benchmarks, causal claims, comparison claims, superlatives, predictions presented as likely, interpretations presented as fact, source descriptions, and claims that affect user trust.
+5. Check each material claim against the source packet.
+6. Check brand and product claims against `brand-context.md` and `claims-policy.md` where available.
+7. Assign a claim label from the shared set.
+8. Determine required action per claim: keep / revise / attribute / qualify / remove / route back to sources / ask user.
+9. Verify citation accuracy where citations exist: does the cited source actually support the attached sentence?
+10. Preserve source uncertainty in the audit. If the source qualifies a claim, the draft must qualify it too.
+11. If running Re-verification, compare the rewritten or copyedited draft against the last verified draft, `claim-audit.md`, and `revision-brief.md` when present; verify only changed claims unless the change scope is unclear.
+12. When previous pieces are part of a series reference, flag direct reuse, near-quotes, and recycled distinctive phrasing unless the plan explicitly permits them.
+13. Produce `claim-audit.md` using `claim-audit-template` or the required output structure, saved in the current piece folder for stream work.
+14. Set final verification status.
 
 </process>
 
@@ -94,9 +100,11 @@ Optional-strengthening list: improvements that are not blockers but would help e
 
 `do-not-claim.md` list or audit section: claims that must not appear in the final draft unless new evidence appears.
 
-If the module also repairs the draft, it may produce `revised-draft.md`. The audit remains a separate artifact.
+Outside Audit-only mode, the module may repair the draft and produce `revised-draft.md`. In Audit-only mode, repair is deferred: `claim-audit.md` joins the three lens audits in `revision-brief.md`, and the drafting module performs the single consolidated rewrite.
 
-If running Re-verification after copyedit, output one of:
+If running Re-verification after a consolidated rewrite or copyedit, output one of:
+- `Verified after consolidated rewrite`
+- `Verified with qualifications after consolidated rewrite`
 - `Verified after copyedit`
 - `Verified with qualifications after copyedit`
 - `Copyedit introduced claim issues`
@@ -124,6 +132,8 @@ Do not require re-verification for purely mechanical edits: typos, punctuation, 
 <guardrails>
 
 - Do not verify from memory. Verification must use the source packet or newly supplied sources.
+- Do not repair the draft in Audit-only mode.
+- Do not load Craft, Domain, or Skeptic audit outputs during the sibling claim-audit session.
 - Citation presence is not citation support. Read the cited source's content, not just its existence.
 - A source cannot support a stronger claim than it makes. If the source says "may," the draft cannot say "will."
 - Do not cite a secondary source as primary.
@@ -134,6 +144,8 @@ Do not require re-verification for purely mechanical edits: typos, punctuation, 
 - Do not mark a copyedited draft verified unless all material copyedit changes have been checked or shown to be non-material.
 - Do not treat previous pieces as sources for new facts unless the source packet says they are source material.
 - Do not approve unplanned direct reuse from previous articles in a series.
+- Do not approve a claim that conflicts with `claims-policy.md` unless the user explicitly updates the policy with new evidence.
+- Do not treat `brand-context.md` as evidence for current, precise, comparative, regulated, or high-risk claims unless it states the source basis and the claim policy allows it.
 
 </guardrails>
 
@@ -155,12 +167,14 @@ A draft can have perfect alignment with a weak source packet, or imperfect align
 3. Exact details checked character-by-character: numbers, dates, names, quotes, titles, specs?
 4. Every label maps to specific evidence?
 5. Source uncertainty preserved in the audit?
-6. Required fixes specific enough for another agent to revise from the audit alone?
-7. Both confidence axes stated?
-8. If this followed copyedit, were claim-level changes isolated and rechecked?
-9. Verification status honest and not inflated?
-10. For stream work, saved `claim-audit.md` and any `revised-draft.md` in the piece folder?
-11. If previous pieces were loaded, direct or near-direct reuse was checked?
+6. Brand and claims-policy conflicts checked where relevant?
+7. Required fixes specific enough for another agent to revise from the audit alone?
+8. Both confidence axes stated?
+9. If this followed copyedit, were claim-level changes isolated and rechecked?
+10. Verification status honest and not inflated?
+11. For stream work, saved `claim-audit.md` and any `revised-draft.md` in the piece folder?
+12. If previous pieces were loaded, direct or near-direct reuse was checked?
+13. In Audit-only mode, was the frozen draft identity recorded and repair deferred to consolidation?
 
 </self_check>
 

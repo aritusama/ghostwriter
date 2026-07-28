@@ -16,12 +16,23 @@ Load `../../references/core/betterwords.md` before drafting, rewriting, or audit
 ## Workflow
 
 1. Identify the artifact type and whether the user wants drafting, revision, copyedit, or audit.
-2. Apply `betterwords.md` inside the production text only.
-3. Preserve user-supplied facts, uncertainty, and attribution. If sources are missing, do not strengthen claims.
-4. Keep format requirements above prose preferences when they conflict.
-5. Separate production text from commentary for medium or long outputs.
-6. If factual verification is needed but sources are absent, label the result as unverified instead of pretending it is checked.
+2. Before editing, notice the artifact's distinctive vocabulary, cadence, bluntness, humor, uncertainty, digressions, and level of polish. Treat strong passages as protected.
+3. Apply `betterwords.md` inside the production text only.
+4. Make the minimum effective edit. Do not silently turn a copyedit into a rewrite or make every paragraph equally tidy.
+5. Preserve user-supplied facts, uncertainty, attribution, and supported voice signals. If sources are missing, do not strengthen claims.
+6. Keep format requirements above prose preferences when they conflict.
+7. Separate production text from commentary for medium or long outputs.
+8. If factual verification is needed but sources are absent, label the result as unverified instead of pretending it is checked.
+
+## Audit
+
+- Do not silently rewrite the artifact unless asked.
+- Report findings in severity order.
+- For each finding, include the exact excerpt, rule number, explanation, and a concise proposed correction.
+- For a grouped rule, name the specific pattern after the rule number.
+- Distinguish confirmed violations from judgment calls.
+- Explain findings as writing-quality problems. Do not infer human or model authorship from them.
 
 ## Output
 
-Give the revised or drafted artifact first when that is the user's main request. Keep commentary short and only mention material assumptions, unresolved source issues, or choices that affect use.
+Give the revised or drafted artifact first when that is the user's main request. For an audit, give the findings without a rewritten artifact unless the user asked for one. Keep commentary short and only mention material assumptions, unresolved source issues, or choices that affect use.

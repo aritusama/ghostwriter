@@ -1,6 +1,6 @@
-<!-- <artifact type="copyedit-report" state="piece" version="0.1" last_updated="2026-05-20"> -->
+<!-- <artifact type="copyedit-report" state="piece" version="0.1" last_updated="2026-07-17"> -->
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `copyedit-report-template.md`.
+Version 0.1. Last updated 2026-07-17. Stable filename: `copyedit-report-template.md`.
 
 Output of `ghostwriter-copyedit`. Captures the editorial decisions, claim-change warnings (if any), and the copyedit status for the piece. The edited draft itself lives in `edited-draft.md`; this report is the accompanying audit.
 
@@ -33,6 +33,11 @@ Piece artifact. Do not convert copyedit decisions into durable stream rules with
 [Paste reference to the input draft, link, or version identifier. Typically `draft.md` or `revised-draft.md`.]
 <!-- </input_draft_reference> -->
 
+<!-- <revision_brief_reference required="false" condition="input is consolidated rewrite"> -->
+## Revision brief reference
+[Path/version of `revision-brief.md`. Copyedit must be Light and must not start a second structural rewrite.]
+<!-- </revision_brief_reference> -->
+
 <!-- <verification_status_observed required="true"> -->
 ## Verification status observed
 [The verification status of the input draft. One of: Verified / Verified with qualifications / Not verified / Blocked pending sources / Not required.]
@@ -40,7 +45,7 @@ Piece artifact. Do not convert copyedit decisions into durable stream rules with
 
 <!-- <copyedit_mode_used required="true"> -->
 ## Copyedit mode used
-Light / Standard / Heavy.
+Light / Standard / Heavy. Use Light after a consolidated audit-guided rewrite.
 <!-- </copyedit_mode_used> -->
 
 <!-- <blocking_issues required="false" condition="issues prevent final use"> -->
@@ -62,6 +67,11 @@ Light / Standard / Heavy.
 ## Style and structure issues
 [Meaningful editorial decisions: AI-like phrasing removed, structural tells addressed, register adjustments, format alignment. Not a changelog of commas; only material decisions.]
 <!-- </style_and_structure_issues> -->
+
+<!-- <brand_and_claim_policy_issues required="false" condition="brand context or claims policy affected copyedit"> -->
+## Brand and claim policy issues
+[Terminology, positioning, approved claim wording, required qualifications, or do-not-say items that affected the edit.]
+<!-- </brand_and_claim_policy_issues> -->
 
 <!-- <edit_strategy required="true"> -->
 ## Edit strategy
@@ -85,7 +95,7 @@ Light / Standard / Heavy.
 
 <!-- <residual_risks required="false" condition="known unresolved risks remain"> -->
 ## Residual risks
-[Risks the copyedit could not address: missing context, verification still required, protected wording not checked, source-base concerns, or scope decisions for the user.]
+[Risks the copyedit could not address: missing context, verification still required, protected wording not checked, source-base concerns, or structural problems that would require a human decision before any second rewrite.]
 <!-- </residual_risks> -->
 
 <!-- <copyedit_status required="true"> -->

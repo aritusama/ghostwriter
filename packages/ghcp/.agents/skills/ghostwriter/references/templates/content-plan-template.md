@@ -1,6 +1,6 @@
-<!-- <artifact type="content-plan" state="piece" version="0.1" last_updated="2026-05-20"> -->
+<!-- <artifact type="content-plan" state="piece" version="0.1" last_updated="2026-07-28"> -->
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `content-plan-template.md`.
+Version 0.1. Last updated 2026-07-28. Stable filename: `content-plan-template.md`.
 
 Per-piece structural plan. Bridge between context and drafting when complexity requires it.
 
@@ -33,10 +33,25 @@ Piece artifact. Do not convert plan choices into durable stream rules without us
 [Path/version of `source-packet.md`. Planning and source packet should be created or updated together when planning is applicable.]
 <!-- </source_packet> -->
 
+<!-- <workflow_recipe required="false" condition="workflow recipe applies"> -->
+## Workflow recipe
+[Path/version of `workflows/[recipe].md` or "No workflow recipe used."]
+<!-- </workflow_recipe> -->
+
+<!-- <brand_and_claim_constraints required="false" condition="brand or claims policy applies"> -->
+## Brand and claim constraints
+[Relevant constraints from `brand-context.md` and `claims-policy.md`: required terms, do-not-say items, approved claims, source-bound claims, required qualifications, forbidden claims.]
+<!-- </brand_and_claim_constraints> -->
+
 <!-- <piece_goal required="true"> -->
 ## Piece goal
 [What this piece must accomplish.]
 <!-- </piece_goal> -->
+
+<!-- <human_contribution required="false" condition="creator-voice or personal-perspective work"> -->
+## Human contribution
+[Supplied angle, notes, rough draft, firsthand observation, or explicit stance. Use "Not required" for impersonal artifacts. Never invent this material.]
+<!-- </human_contribution> -->
 
 <!-- <reader_job required="true"> -->
 ## Reader job
@@ -85,6 +100,16 @@ Piece artifact. Do not convert plan choices into durable stream rules without us
 ## Verification targets
 [Claims requiring source-packet check.]
 <!-- </verification_targets> -->
+
+<!-- <editorial_audit_plan required="false" condition="independent editorial audit applies"> -->
+## Editorial audit plan
+[Required / not required. If required: freeze the draft; run Craft, Domain, and Skeptic in three separate sibling sessions; run claim Audit-only verification alongside them when factual; consolidate all required audits into `revision-brief.md`; perform one full rewrite.]
+<!-- </editorial_audit_plan> -->
+
+<!-- <qa_gates required="false" condition="QA required"> -->
+## QA gates
+[Required machine gates before Final candidate: editorial audit and one-rewrite contract, brand context, claims policy, verification status, copyedit status, Betterwords, duplication, metrics, external QA. `final.md` additionally requires explicit human sign-off on the exact candidate.]
+<!-- </qa_gates> -->
 
 <!-- <illustration_placeholders required="false" condition="visual suggestions exist"> -->
 ## Illustration placeholders

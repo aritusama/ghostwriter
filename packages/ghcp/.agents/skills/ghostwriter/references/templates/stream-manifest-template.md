@@ -1,6 +1,6 @@
-<!-- <artifact type="stream-manifest" state="stream" version="0.1" last_updated="2026-05-20"> -->
+<!-- <artifact type="stream-manifest" state="stream" version="0.1" last_updated="2026-07-17"> -->
 
-Version 0.1. Last updated 2026-05-20. Stable filename: `stream-manifest-template.md`.
+Version 0.1. Last updated 2026-07-17. Stable filename: `stream-manifest-template.md`.
 
 The orchestrator reads this first when working in a stream. Lists active artifacts, storage locations, isolation rules, and default workflow.
 
@@ -47,9 +47,12 @@ Default: one project = one stream. State what belongs in this stream and what do
 | Style brief | `style.md` | Active / missing / stale | [date] | |
 | Audience brief | `audience.md` | Active / missing / stale | [date] | |
 | Format brief | `format.md` | Active / missing / stale | [date] | |
+| Brand context | `brand-context.md` | Active / optional / missing / stale | [date] | |
+| Claims policy | `claims-policy.md` | Active / optional / missing / stale | [date] | |
 | Learnings | `learnings.md` | Active / missing / stale | [date] | |
 | Source policy | `source-policy.md` | Active / optional / missing | [date] | |
 | Corpus README | `corpus/README.md` | Active / optional / missing | [date] | |
+| Workflow recipes | `workflows/` | Active / optional / missing | [date] | |
 | Pieces index | `pieces/` | Active / missing | [date] | |
 
 <!-- </active_artifacts> -->
@@ -61,8 +64,22 @@ Default: one project = one stream. State what belongs in this stream and what do
 
 <!-- <default_module_sequence required="false"> -->
 ## Default module sequence
-[Example: "Sources → plan → draft → verify → copyedit → final." Optional; useful for streams with non-default flows.]
+[Example for audit-heavy prose: "Brand/context check -> sources -> plan -> frozen draft -> independent claim/Craft/Domain/Skeptic audits -> consolidate -> one rewrite -> re-verify -> Light copyedit -> QA -> Final candidate -> human sign-off -> final." Optional; useful for streams with non-default flows.]
 <!-- </default_module_sequence> -->
+
+<!-- <human_signoff_policy required="true"> -->
+## Human sign-off policy
+[Who may approve a Final candidate, how the exact candidate is identified, and where sign-off is recorded. Default: `qa-report.md`; `final.md` is not created before explicit approval.]
+<!-- </human_signoff_policy> -->
+
+<!-- <workflow_recipes required="false"> -->
+## Workflow recipes
+
+| Recipe | File | Artifact type | Status | Notes |
+|---|---|---|---|---|
+| [recipe name] | `workflows/[recipe].md` | [article / post / email / report / other] | Active / draft / stale | |
+
+<!-- </workflow_recipes> -->
 
 <!-- <production_text_boundary required="false"> -->
 ## Production text boundary
