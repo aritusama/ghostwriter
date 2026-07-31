@@ -4,7 +4,7 @@ Version 0.1. Last updated 2026-07-31. Stable filename: `README.md`.
 
 A modular instruction system for producing humanized, audience-fit, source-aware long-form text with LLMs.
 
-The system is built around five pillars: how text should sound (style), who reads it (audience), what shape it takes (format), what evidence backs it (sources), and what gets learned from each cycle (learnings). Brand-sensitive streams can also use native brand context, claims policy, workflow recipes, independent editorial audits, final QA gates, and human sign-off. A controller (`ghostwriter.md`) routes work between modules. Two underlying rule sets (`betterwords.md` for production text, `straightwords.md` for conversation) govern quality at the sentence level.
+The system is built around five pillars: how text should sound (style), who reads it (audience), what shape it takes (format), what evidence backs it (sources), and what gets learned from each cycle (learnings). Brand-sensitive streams can also use native brand context, claims policy, workflow recipes, independent editorial audits, final QA gates, and human sign-off. A controller (`ghostwriter.md`) routes work between modules. Core rules govern production text, conversation, and technical English.
 
 This is the standard operating version. There is no separate compact or expanded tier; load the smallest stable context that fits the task.
 
@@ -21,6 +21,7 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 **Core rules** (`source/core/`):
 - `betterwords.md`: production-text quality rules, vendored from the standalone Betterwords repository
 - `straightwords.md`: conversational register rules, vendored from the standalone Straightwords repository
+- `technical-english.md`: compact STE-informed rules for routine technical English
 
 **Orchestrator** (`source/orchestrator/`):
 - `ghostwriter.md`: controller; routes work, manages artifact state, decides which module runs
@@ -29,7 +30,7 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 - `ghostwriter-style.md`: builds stream-level `style.md`
 - `ghostwriter-audience.md`: builds stream-level `audience.md`
 - `ghostwriter-format.md`: builds stream-level `format.md`
-- `ghostwriter-ste.md`: optional ASD-STE100 drafting and review module, loaded only when STE is explicitly required
+- `ghostwriter-ste.md`: optional official-source review module, loaded only when ASD-STE100 compliance is explicit
 - `ghostwriter-brand.md`: builds stream-level `brand-context.md` and `claims-policy.md`
 - `ghostwriter-workflow.md`: builds reusable stream-level workflow recipes
 - `ghostwriter-sources.md`: builds per-piece `source-packet.md`

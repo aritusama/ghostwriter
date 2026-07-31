@@ -1,18 +1,18 @@
-<module name="ghostwriter-ste" role="simplified-technical-english" version="0.1" last_updated="2026-07-31">
+<module name="ghostwriter-ste" role="simplified-technical-english" version="0.2" last_updated="2026-07-31">
 
-Version 0.1. Last updated 2026-07-31. Stable filename: `ghostwriter-ste.md`.
+Version 0.2. Last updated 2026-07-31. Stable filename: `ghostwriter-ste.md`.
 
-Optional drafting and review module for ASD-STE100 Simplified Technical English (STE). This is an independent implementation. It is not approved, endorsed, or certified by ASD or the ASD Simplified Technical English Maintenance Group.
+Full ASD-STE100 review module for the lightweight `technical-english.md` profile. This is an independent implementation. It is not approved, endorsed, or certified by ASD or the ASD Simplified Technical English Maintenance Group.
 
 <routing>
 
-Load this module only when:
+Load `technical-english.md` alone for routine technical-English work. Load this full-review module only when:
 
 - the user explicitly asks for STE, Simplified Technical English, or ASD-STE100;
 - a governing format brief, contract, or publication specification requires STE; or
 - an existing STE-controlled document needs revision, translation, or review.
 
-Do not load it for ordinary technical writing, API documentation, product copy, or a generic plain-English request. Use `betterwords` alone when the task needs clear technical prose without the controlled language standard.
+Do not load this module for ordinary procedures, manuals, maintenance or operating instructions, troubleshooting, specifications, or generic requests for clear technical English. The compact profile handles those jobs.
 
 </routing>
 
@@ -48,12 +48,13 @@ Use `format.md`, `source-packet.md`, `claims-policy.md`, and verified draft stat
 2. Record the governing ASD-STE100 issue and any higher-priority publication or safety directive.
 3. Freeze technical meaning, warnings, conditions, values, units, identifiers, sequence, and source status before editing.
 4. Build a small term ledger. Separate dictionary words from approved technical nouns and technical verbs. Record the authority for each technical term. Flag unresolved terms instead of guessing.
-5. Read the applicable official rules and dictionary entries. Do not draft from a remembered checklist or from this module alone.
-6. Draft or revise the text. Keep terminology stable and preserve the operation described.
-7. Run a structure pass for sentence construction, procedures, descriptions, safety instructions, punctuation, and official word-count treatment.
-8. Run a word pass against the controlled dictionary, approved meanings, parts of speech, verb forms, spelling directive, and the term ledger.
-9. Count sentences and paragraphs with the official counting rules. Do not use a simple whitespace count as proof.
-10. Report each unresolved item with its exact location, official rule or dictionary locator, reason, proposed correction, and decision owner.
+5. Apply `technical-english.md` as the first drafting and structure pass.
+6. Read the applicable official rules and dictionary entries. Do not claim compliance from the compact profile or this module alone.
+7. Draft or revise the text. Keep terminology stable and preserve the operation described.
+8. Run a structure pass for sentence construction, procedures, descriptions, safety instructions, punctuation, and official word-count treatment.
+9. Run a word pass against the controlled dictionary, approved meanings, parts of speech, verb forms, spelling directive, and the term ledger.
+10. Count sentences and paragraphs with the official counting rules. Do not use a simple whitespace count as proof.
+11. Report each unresolved item with its exact location, official rule or dictionary locator, reason, proposed correction, and decision owner.
 
 For safety text, STE controls wording only. It does not perform the hazard analysis, select the risk level, or replace the applicable safety standard.
 
@@ -84,7 +85,7 @@ Never label output ASD-approved, ASD-certified, or tool-certified. A checker or 
 
 <ghostwriter_integration>
 
-Inside Ghostwriter, this module is a format-specific language constraint. Source truth, safety, law, the current task, and governing publication directives remain higher priority. Apply `betterwords` where it does not conflict with STE. Route factual changes back to `ghostwriter-verify`, format conflicts to `ghostwriter-format`, and unresolved terminology to the responsible technical authority.
+Inside Ghostwriter, load `technical-english.md` for routine technical documentation. Add this module only for the full ASD-STE100 source review. Source truth, safety, law, the current task, and governing publication directives remain higher priority. Apply `betterwords` where it does not conflict with the technical-English rules. Route factual changes back to `ghostwriter-verify`, format conflicts to `ghostwriter-format`, and unresolved terminology to the responsible technical authority.
 
 Machine QA records the STE review state and source issue. `final.md` still requires the normal exact-candidate human sign-off.
 
@@ -92,7 +93,7 @@ Machine QA records the STE review state and source issue. `final.md` still requi
 
 <self_check>
 
-1. Was STE actually required, rather than inferred from "technical writing"?
+1. Was full ASD-STE100 review explicitly required, rather than inferred from routine technical writing?
 2. Was the official issue opened and recorded?
 3. Were the rules and dictionary used together?
 4. Was each segment classified before review?

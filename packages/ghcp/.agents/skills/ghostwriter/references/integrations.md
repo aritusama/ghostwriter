@@ -11,6 +11,7 @@ Writing behavior lives in these files. The system is one operating tier; there i
 **Core rules** (`source/core/`):
 - `betterwords.md`: production-text quality rules, vendored from the standalone Betterwords repository
 - `straightwords.md`: conversational register rules, vendored from the standalone Straightwords repository
+- `technical-english.md`: compact STE-informed rules for routine technical English
 
 **Orchestration** (`source/orchestrator/`):
 - `ghostwriter.md`: controller; routes work, manages artifact state
@@ -19,7 +20,7 @@ Writing behavior lives in these files. The system is one operating tier; there i
 - `ghostwriter-style.md`: builds `style.md`
 - `ghostwriter-audience.md`: builds `audience.md`
 - `ghostwriter-format.md`: builds `format.md`
-- `ghostwriter-ste.md`: optional ASD-STE100 drafting and review module, loaded only when STE is explicitly required
+- `ghostwriter-ste.md`: optional official-source review module, loaded only when ASD-STE100 compliance is explicit
 - `ghostwriter-brand.md`: builds `brand-context.md` and `claims-policy.md`
 - `ghostwriter-workflow.md`: builds reusable workflow recipes
 - `ghostwriter-sources.md`: builds per-piece `source-packet.md`

@@ -22,7 +22,8 @@ Then load only the module files needed for the active task:
 - Style onboarding: `../../references/modules/ghostwriter-style.md`
 - Audience onboarding: `../../references/modules/ghostwriter-audience.md`
 - Format onboarding: `../../references/modules/ghostwriter-format.md`
-- Simplified Technical English when explicitly required: `../../references/modules/ghostwriter-ste.md`
+- Technical English for procedures, manuals, and factual technical documentation: `../../references/core/technical-english.md`
+- Full ASD-STE100 review when explicitly required: `../../references/modules/ghostwriter-ste.md`
 - Brand context and claims policy: `../../references/modules/ghostwriter-brand.md`
 - Workflow recipes: `../../references/modules/ghostwriter-workflow.md`
 - Sources: `../../references/modules/ghostwriter-sources.md`
@@ -39,7 +40,7 @@ Templates live in `../../references/templates/`. Load the relevant template only
 ## Workflow
 
 1. Classify the request as Quick, Onboarding, Brand, Workflow, Normal, Revision, Verification, Editorial audit, Copyedit, QA, Post-edit, or Maintenance.
-2. Route explicit STE or ASD-STE100 work to the Simplified Technical English skill. Load `ghostwriter-ste.md` as an optional module when the task also needs stream state, sources, or Ghostwriter gates. Route other one-off drafting, rewriting, line editing, or writing-pattern audits directly to Betterwords when those controls are unnecessary. Otherwise decide whether the work is one-off or part of a reusable stream.
+2. Route procedures, manuals, maintenance and operating instructions, safety instructions, troubleshooting, specifications, and factual technical descriptions to the Simplified Technical English skill. It uses the compact `technical-english.md` profile by default. Add `ghostwriter-ste.md` only when ASD-STE100 compliance or full review is explicit. Route other one-off drafting, rewriting, line editing, or writing-pattern audits directly to Betterwords when those controls are unnecessary. Otherwise decide whether the work is one-off or part of a reusable stream.
 3. Ask only for missing information that changes correctness, voice, audience fit, format, or source status.
 4. For stream work, use one stream per project by default and save outputs under `streams/[stream-name]/pieces/[0001_short label]/`.
 5. Plan when the output is long, source-heavy, argumentative, high-stakes, or structurally complex. When planning applies, create or update `source-packet.md` and `content-plan.md` together in the piece folder. For creator-voice or personal-perspective work, record the human-supplied angle, notes, rough draft, firsthand observation, or explicit stance there; never invent it.
