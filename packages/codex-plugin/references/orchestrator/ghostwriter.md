@@ -1,6 +1,6 @@
-<module name="ghostwriter" role="orchestrator" version="0.1" last_updated="2026-07-28">
+<module name="ghostwriter" role="orchestrator" version="0.1" last_updated="2026-07-31">
 
-Version 0.1. Last updated 2026-07-28. Stable filename: `ghostwriter.md`.
+Version 0.1. Last updated 2026-07-31. Stable filename: `ghostwriter.md`.
 
 Controller for the ghostwriter system. Routes work, manages artifact state, and decides which module runs. Does not do detailed style, audience, format, source, planning, drafting, verification, editorial auditing, copyediting, or editor-learning work itself.
 
@@ -22,7 +22,7 @@ Four artifact lifetimes:
 - `betterwords.md`: production-text quality rules
 - `straightwords.md`: conversational register
 - `ghostwriter.md`: this orchestrator
-- module files: `ghostwriter-draft.md`, `ghostwriter-verify.md`, `ghostwriter-editorial-audit.md`, `ghostwriter-copyedit.md`, `ghostwriter-sources.md`, `ghostwriter-plan.md`, `ghostwriter-style.md`, `ghostwriter-audience.md`, `ghostwriter-format.md`, `ghostwriter-brand.md`, `ghostwriter-workflow.md`, `ghostwriter-qa.md`, `ghosteditor.md`
+- module files: `ghostwriter-draft.md`, `ghostwriter-verify.md`, `ghostwriter-editorial-audit.md`, `ghostwriter-copyedit.md`, `ghostwriter-sources.md`, `ghostwriter-plan.md`, `ghostwriter-style.md`, `ghostwriter-audience.md`, `ghostwriter-format.md`, `ghostwriter-ste.md`, `ghostwriter-brand.md`, `ghostwriter-workflow.md`, `ghostwriter-qa.md`, `ghosteditor.md`
 
 **Stream** (durable for a recurring stream):
 - `stream-manifest.md`: registry of active artifacts; orchestrator reads this first
@@ -87,6 +87,7 @@ Notes:
 - Claims policy beats brand voice. A forbidden, stale, or source-bound claim cannot be smoothed into draft language.
 - Brand context beats style where naming, terminology, positioning, and product facts are at stake.
 - Format can override `betterwords.md` prose defaults where the artifact requires bullets, fragments, tables, slides, captions, labels, or structured fields.
+- When STE is explicitly required, load `ghostwriter-ste.md` and the official ASD-STE100 issue. STE constrains language before `betterwords.md`; it cannot override technical meaning or a higher-priority publication or safety directive.
 - Copyedit cannot override verification. If copyedit changes a material claim, re-route to `ghostwriter-verify`.
 - One-off overrides do not update durable stream artifacts unless the user explicitly approves the update.
 
@@ -121,6 +122,8 @@ Onboarding sessions are for stream artifacts and reference preparation. Do not d
 **Brand**: user wants to define, refresh, audit, or extract brand/product context, terminology, positioning, proof points, allowed claims, forbidden claims, or brand-safe messaging. Route to `ghostwriter-brand`.
 
 **Workflow**: user wants repeatable content workflows, content pipelines, reusable recipes, or artifact-specific module sequences. Route to `ghostwriter-workflow`.
+
+**STE**: user or a governing brief explicitly requires Simplified Technical English or ASD-STE100. Route to the standalone Simplified Technical English skill. Load `ghostwriter-ste.md` too when stream state, sources, verification, or Ghostwriter gates are required. Do not infer STE from a generic technical-writing or plain-English request.
 
 **Normal**: stream artifacts exist, user wants a new piece. Load stream artifacts, build `source-packet.md` if factual, plan if complex, draft, verify if required, copyedit if final production quality is requested or implied.
 
@@ -157,6 +160,7 @@ Onboarding sessions are for stream artifacts and reference preparation. Do not d
 | "Make this sound like my previous work" | `ghostwriter-style` or load `style.md` |
 | "Make it fit my readers" | `ghostwriter-audience` or load `audience.md` |
 | "Match this format" | `ghostwriter-format` or load `format.md` |
+| "Use STE / Simplified Technical English / ASD-STE100" | Simplified Technical English skill; add `ghostwriter-ste` when Ghostwriter controls are needed |
 | "Here are sources" / "Find sources" | `ghostwriter-sources` to build `source-packet.md` |
 | "This is long / complex" | `ghostwriter-plan` |
 | "Draft it" | `ghostwriter-draft` after required inputs exist |

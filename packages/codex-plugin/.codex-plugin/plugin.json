@@ -1,7 +1,7 @@
 {
   "name": "ghostwriter",
   "version": "0.1.0",
-  "description": "Writing-quality, brand-context, claims-policy, and editorial workflow skills for durable content artifacts.",
+  "description": "Writing-quality, controlled technical English, brand-context, claims-policy, and editorial workflow skills for durable content artifacts.",
   "author": {
     "name": "aritusama",
     "url": "https://github.com/aritusama"
@@ -16,7 +16,9 @@
     "content",
     "ghostwriting",
     "verification",
-    "editorial-audit"
+    "editorial-audit",
+    "technical-writing",
+    "simplified-technical-english"
   ],
   "skills": "./skills/",
   "interface": {
@@ -33,6 +35,7 @@
     "defaultPrompt": [
       "Draft a source-aware article",
       "Copyedit this text",
+      "Review this procedure against ASD-STE100",
       "Audit this draft through Craft, Domain, and Skeptic lenses",
       "Onboard a writing stream",
       "Set up brand context and claims policy",

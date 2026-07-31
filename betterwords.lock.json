@@ -1,11 +1,11 @@
 {
   "name": "betterwords",
   "source": "https://github.com/aritusama/betterwords",
-  "tag": "v2.1.1",
-  "version": "2.1.1",
-  "commit": "d45b7d2e2800ecfbba7a336399eec2d452245a5c",
-  "sha256": "c147383785006619902240f327a9bd4557c87af7cc8c5873b439f48bcb32e81d",
+  "tag": "v2.1.2",
+  "version": "2.1.2",
+  "commit": "c5129de364a5cb14da51ca38e860a8e89e56b78b",
+  "sha256": "a97df702761ef282f58b5cbddcc8160c701f9c658bd186459537d1345797ef13",
   "source_file": "betterwords.md",
-  "synced_at": "2026-07-28",
+  "synced_at": "2026-07-31",
   "policy": "The standalone betterwords repository is the source of truth. Ghostwriter vendors a pinned snapshot and must not edit bundled Betterwords copies directly."
 }

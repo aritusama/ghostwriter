@@ -1,6 +1,6 @@
 # ghostwriter
 
-Version 0.1. Last updated 2026-07-28. Stable filename: `README.md`.
+Version 0.1. Last updated 2026-07-31. Stable filename: `README.md`.
 
 A modular instruction system for producing humanized, audience-fit, source-aware long-form text with LLMs.
 
@@ -29,6 +29,7 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 - `ghostwriter-style.md`: builds stream-level `style.md`
 - `ghostwriter-audience.md`: builds stream-level `audience.md`
 - `ghostwriter-format.md`: builds stream-level `format.md`
+- `ghostwriter-ste.md`: optional ASD-STE100 drafting and review module, loaded only when STE is explicitly required
 - `ghostwriter-brand.md`: builds stream-level `brand-context.md` and `claims-policy.md`
 - `ghostwriter-workflow.md`: builds reusable stream-level workflow recipes
 - `ghostwriter-sources.md`: builds per-piece `source-packet.md`
