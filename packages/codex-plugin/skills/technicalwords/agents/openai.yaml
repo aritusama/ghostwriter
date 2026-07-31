@@ -1,0 +1,7 @@
+interface:
+  display_name: "technicalwords"
+  short_description: "Write clear, controlled technical English."
+  default_prompt: "Use $technicalwords to rewrite this procedure in clear technical English."
+
+policy:
+  allow_implicit_invocation: true

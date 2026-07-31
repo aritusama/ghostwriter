@@ -1,0 +1,11 @@
+{
+  "name": "technicalwords",
+  "source": "https://github.com/aritusama/technicalwords",
+  "tag": "v1.0.0",
+  "version": "1.0.0",
+  "commit": "bd81a81d28bd8bdd031db186e5cf5ef91ca6db49",
+  "sha256": "47609ff2e7391a023872a07ad0fa0c5ba00d55414da8b39d5324d5a4b55622a8",
+  "source_file": "technicalwords.md",
+  "synced_at": "2026-07-31",
+  "policy": "The standalone technicalwords repository is the source of truth. Ghostwriter vendors a pinned snapshot and must not edit bundled Technicalwords copies directly."
+}

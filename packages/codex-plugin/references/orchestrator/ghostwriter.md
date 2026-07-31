@@ -21,7 +21,7 @@ Four artifact lifetimes:
 **Global** (stable across streams):
 - `betterwords.md`: production-text quality rules
 - `straightwords.md`: conversational register
-- `technical-english.md`: compact technical-language profile
+- `technicalwords.md`: compact controlled technical-English profile
 - `ghostwriter.md`: this orchestrator
 - module files: `ghostwriter-draft.md`, `ghostwriter-verify.md`, `ghostwriter-editorial-audit.md`, `ghostwriter-copyedit.md`, `ghostwriter-sources.md`, `ghostwriter-plan.md`, `ghostwriter-style.md`, `ghostwriter-audience.md`, `ghostwriter-format.md`, `ghostwriter-ste.md`, `ghostwriter-brand.md`, `ghostwriter-workflow.md`, `ghostwriter-qa.md`, `ghosteditor.md`
 
@@ -88,7 +88,7 @@ Notes:
 - Claims policy beats brand voice. A forbidden, stale, or source-bound claim cannot be smoothed into draft language.
 - Brand context beats style where naming, terminology, positioning, and product facts are at stake.
 - Format can override `betterwords.md` prose defaults where the artifact requires bullets, fragments, tables, slides, captions, labels, or structured fields.
-- For procedures, manuals, maintenance and operating instructions, safety instructions, troubleshooting, specifications, and factual technical descriptions, load `technical-english.md`. Add `ghostwriter-ste.md` and the official ASD-STE100 issue only when compliance or full review is explicit. Technical-English rules constrain language before `betterwords.md`; they cannot override technical meaning or a higher-priority publication or safety directive.
+- For procedures, manuals, maintenance and operating instructions, safety instructions, troubleshooting, specifications, and factual technical descriptions, load `technicalwords.md`. Add `ghostwriter-ste.md` and the official ASD-STE100 issue only when compliance or full review is explicit. Technicalwords constrains language before `betterwords.md`; it cannot override technical meaning or a higher-priority publication or safety directive.
 - Copyedit cannot override verification. If copyedit changes a material claim, re-route to `ghostwriter-verify`.
 - One-off overrides do not update durable stream artifacts unless the user explicitly approves the update.
 
@@ -124,7 +124,7 @@ Onboarding sessions are for stream artifacts and reference preparation. Do not d
 
 **Workflow**: user wants repeatable content workflows, content pipelines, reusable recipes, or artifact-specific module sequences. Route to `ghostwriter-workflow`.
 
-**Technical English / STE**: route technical procedures, manuals, instructions, troubleshooting, specifications, and factual descriptions to the standalone Simplified Technical English skill. Its compact profile is the default. Load `ghostwriter-ste.md` only when the user or a governing brief explicitly requires Simplified Technical English, ASD-STE100 compliance, or a full compliance review.
+**Technicalwords / STE**: route technical procedures, manuals, instructions, troubleshooting, specifications, and factual descriptions to the standalone Technicalwords skill. Its lightweight profile is the default. Load `ghostwriter-ste.md` only when the user or a governing brief explicitly requires Simplified Technical English, ASD-STE100 compliance, or a full compliance review under Ghostwriter controls.
 
 **Normal**: stream artifacts exist, user wants a new piece. Load stream artifacts, build `source-packet.md` if factual, plan if complex, draft, verify if required, copyedit if final production quality is requested or implied.
 
@@ -161,8 +161,8 @@ Onboarding sessions are for stream artifacts and reference preparation. Do not d
 | "Make this sound like my previous work" | `ghostwriter-style` or load `style.md` |
 | "Make it fit my readers" | `ghostwriter-audience` or load `audience.md` |
 | "Match this format" | `ghostwriter-format` or load `format.md` |
-| "Write or edit this technical procedure / manual / instruction" | Simplified Technical English skill with compact `technical-english.md` profile |
-| "Use STE / Simplified Technical English / ASD-STE100 compliance" | Simplified Technical English skill plus full `ghostwriter-ste` review module |
+| "Write or edit this technical procedure / manual / instruction" | Technicalwords skill with lightweight `technicalwords.md` profile |
+| "Use STE / Simplified Technical English / ASD-STE100 compliance" | Technicalwords skill plus full `ghostwriter-ste` review module |
 | "Here are sources" / "Find sources" | `ghostwriter-sources` to build `source-packet.md` |
 | "This is long / complex" | `ghostwriter-plan` |
 | "Draft it" | `ghostwriter-draft` after required inputs exist |

@@ -21,7 +21,7 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 **Core rules** (`source/core/`):
 - `betterwords.md`: production-text quality rules, vendored from the standalone Betterwords repository
 - `straightwords.md`: conversational register rules, vendored from the standalone Straightwords repository
-- `technical-english.md`: compact STE-informed rules for routine technical English
+- `technicalwords.md`: controlled technical-English rules, vendored from the standalone [Technicalwords](https://github.com/aritusama/technicalwords) repository
 
 **Orchestrator** (`source/orchestrator/`):
 - `ghostwriter.md`: controller; routes work, manages artifact state, decides which module runs
@@ -70,8 +70,10 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 - `packages/ghcp/`: GitHub Copilot / Agent Skills package source
 - `betterwords.lock.json`: pinned standalone Betterwords version bundled in this Ghostwriter release
 - `straightwords.lock.json`: pinned standalone Straightwords version bundled in this Ghostwriter release
+- `technicalwords.lock.json`: pinned standalone Technicalwords version bundled in this Ghostwriter release
 - `scripts/sync-betterwords.ps1`: sync/check script for the bundled Betterwords snapshot
 - `scripts/sync-straightwords.ps1`: sync/check script for the bundled Straightwords snapshot
+- `scripts/sync-technicalwords.ps1`: sync/check script for the bundled Technicalwords snapshot
 
 ## Core rule sources of truth
 
@@ -107,11 +109,27 @@ To sync from the local standalone checkout at `straightwords-release/` and rebui
 .\scripts\sync-straightwords.ps1 -SyncCodexCache -RebuildGhcpZip
 ```
 
+The standalone [aritusama/technicalwords](https://github.com/aritusama/technicalwords) repository is the source of truth for `technicalwords.md` and the standalone Technicalwords skill.
+
+Ghostwriter vendors a pinned snapshot so releases are self-contained. Do not edit Ghostwriter's bundled Technicalwords copies directly. Update Technicalwords in the standalone repository first, tag that release, then sync the pinned snapshot into Ghostwriter.
+
+The current pin is recorded in `technicalwords.lock.json`. To check that all bundled copies match the sibling standalone checkout:
+
+```powershell
+.\scripts\sync-technicalwords.ps1 -Check
+```
+
+To sync the snapshot, active Codex cache, and GHCP zip:
+
+```powershell
+.\scripts\sync-technicalwords.ps1 -SyncCodexCache -RebuildGhcpZip
+```
+
 ## Artifact lifetimes
 
 The system uses four artifact levels. Understanding these is the fastest way to use the system correctly.
 
-- **Global**: stable across all streams. `betterwords.md`, `straightwords.md`, `ghostwriter.md`, module files.
+- **Global**: stable across all streams. `betterwords.md`, `straightwords.md`, `technicalwords.md`, `ghostwriter.md`, module files.
 - **Stream**: durable for a recurring stream of work (a publication, channel, product line, client). Default is one project = one stream. `stream-manifest.md`, `style.md`, `audience.md`, `format.md`, optionally `brand-context.md`, `claims-policy.md`, `source-policy.md`, `workflows/`, plus `learnings.md`, `corpus/`, and `pieces/`.
 - **Piece**: created for one specific piece inside the stream. `source-packet.md`, `content-plan.md`, `draft.md`, `verification-handoff.md`, `claim-audit.md`, `craft-audit.md`, `domain-audit.md`, `skeptic-audit.md`, `revision-brief.md`, `revised-draft.md`, `edited-draft.md`, `copyedit-report.md`, `qa-report.md`, `final.md`, `piece-learnings.md`, `illustrations-suggestions.md`, `metrics.md`.
 - **Session**: temporary, doesn't persist. Current task, one-off overrides, working assumptions.
@@ -181,21 +199,25 @@ ghostwriter/
   LICENSE
   betterwords.lock.json
   straightwords.lock.json
+  technicalwords.lock.json
   scripts/
     sync-betterwords.ps1
     sync-straightwords.ps1
+    sync-technicalwords.ps1
   docs/
     integrations.md
   source/
     core/
       betterwords.md
       straightwords.md
+      technicalwords.md
     orchestrator/
       ghostwriter.md
     modules/
       ghostwriter-style.md
       ghostwriter-audience.md
       ghostwriter-format.md
+      ghostwriter-ste.md
       ghostwriter-brand.md
       ghostwriter-workflow.md
       ghostwriter-sources.md

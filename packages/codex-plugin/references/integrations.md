@@ -11,7 +11,7 @@ Writing behavior lives in these files. The system is one operating tier; there i
 **Core rules** (`source/core/`):
 - `betterwords.md`: production-text quality rules, vendored from the standalone Betterwords repository
 - `straightwords.md`: conversational register rules, vendored from the standalone Straightwords repository
-- `technical-english.md`: compact STE-informed rules for routine technical English
+- `technicalwords.md`: controlled technical-English rules, vendored from the standalone Technicalwords repository
 
 **Orchestration** (`source/orchestrator/`):
 - `ghostwriter.md`: controller; routes work, manages artifact state
@@ -63,6 +63,20 @@ Before releasing Ghostwriter:
 5. In Ghostwriter release notes, state the bundled Straightwords tag, for example: "Bundles Straightwords v0.1.0."
 
 Do not edit Ghostwriter's vendored Straightwords copies directly. If the rule belongs to Straightwords, change it upstream first.
+
+## Technicalwords release binding
+
+The standalone `https://github.com/aritusama/technicalwords` repository is the source of truth for `technicalwords.md` and the standalone Technicalwords skill. Ghostwriter bundles a pinned snapshot for self-contained releases.
+
+Before releasing Ghostwriter:
+
+1. Confirm the sibling `technicalwords/` checkout is clean and on the intended tag.
+2. Run `.\scripts\sync-technicalwords.ps1 -Check`.
+3. If updating the bundled copy, run `.\scripts\sync-technicalwords.ps1 -SyncCodexCache -RebuildGhcpZip`; the zip is generated under ignored `dist/`.
+4. Commit `technicalwords.lock.json` with the synced Technicalwords copies.
+5. In Ghostwriter release notes, state the bundled Technicalwords tag, for example: "Bundles Technicalwords v1.0.0."
+
+Do not edit Ghostwriter's vendored Technicalwords copies directly. If the rule belongs to Technicalwords, change it upstream first.
 
 ## Format conventions
 
@@ -159,21 +173,25 @@ ghostwriter/
   LICENSE
   betterwords.lock.json
   straightwords.lock.json
+  technicalwords.lock.json
   scripts/
     sync-betterwords.ps1
     sync-straightwords.ps1
+    sync-technicalwords.ps1
   docs/
     integrations.md
   source/
     core/
       betterwords.md
       straightwords.md
+      technicalwords.md
     orchestrator/
       ghostwriter.md
     modules/
       ghostwriter-style.md
       ghostwriter-audience.md
       ghostwriter-format.md
+      ghostwriter-ste.md
       ghostwriter-brand.md
       ghostwriter-workflow.md
       ghostwriter-sources.md

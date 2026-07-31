@@ -5,7 +5,7 @@ This workspace contains the Ghostwriter writing system as Agent Skills.
 - For durable writing tasks, load the relevant skill from `.agents/skills`.
 - Use `ghostwriter` for PM docs, product text, articles, memos, release notes, specs, source-backed drafting, verification, isolated editorial audits, copyediting, brand context, claims policy, workflow recipes, final QA, human sign-off, and stream onboarding.
 - Use `betterwords` for one-off drafting, rewriting, line editing, or writing-pattern audits when stream state, sources, and Ghostwriter gates are unnecessary. Audit findings quote exact excerpts, cite the rule and named pattern, propose concise corrections, and do not infer authorship.
-- Use `simplified-technical-english` for procedures, manuals, instructions, troubleshooting, specifications, and factual technical descriptions. Its compact profile is the default. Add the full module and official standard only when ASD-STE100 compliance is explicit.
+- Use `technicalwords` for procedures, manuals, instructions, troubleshooting, specifications, and factual technical descriptions. Its lightweight profile is the default. Add `ghostwriter-ste.md` and the official standard only when ASD-STE100 compliance under Ghostwriter controls is explicit.
 - Use `straightwords` only when the user explicitly asks for that conversational register.
 - Do not load the whole Ghostwriter reference set by default. Follow each skill's progressive loading instructions.
 - Source truth beats style. Do not polish weak evidence into a stronger claim.

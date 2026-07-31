@@ -1,6 +1,6 @@
-# technical English
+# technicalwords
 
-Version 0.1.0. Last updated 2026-07-31. Stable filename: `technical-english.md`.
+Version 1.0.0. Last updated 2026-07-31. Stable filename: `technicalwords.md`.
 
 These rules govern English technical procedures, operating and maintenance instructions, troubleshooting, safety instructions, specifications, and factual technical descriptions. They form a compact working profile for routine drafting, translation, editing, and audit.
 
@@ -138,4 +138,4 @@ Severity descends in this order:
 4. Procedure sentences are at most 20 words and descriptive sentences at most 25 words, or a stated technical reason explains the exception.
 5. Voice, verb forms, noun groups, references, and punctuation are clear.
 6. Safety language uses the supplied hazard analysis and governing label.
-7. The status says `Technical English draft`, `Technical English edit`, or `Technical English audit`. It does not claim ASD-STE100 compliance.
+7. The status says `Technicalwords draft`, `Technicalwords edit`, or `Technicalwords audit`. It does not claim ASD-STE100 compliance.

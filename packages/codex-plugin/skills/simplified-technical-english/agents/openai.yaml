@@ -1,7 +1,0 @@
-interface:
-  display_name: "Technical English / STE"
-  short_description: "Write clear, controlled technical English."
-  default_prompt: "Use $simplified-technical-english to rewrite this procedure in clear technical English."
-
-policy:
-  allow_implicit_invocation: true
