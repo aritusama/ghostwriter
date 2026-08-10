@@ -15,5 +15,6 @@ This workspace contains the Ghostwriter writing system as Agent Skills.
 - Keep process artifact tags inside Markdown HTML comments. Use normal visible Markdown for headings, tables, and bullets.
 - When length matters, run an actual production-text count and save it in `metrics.md`; do not estimate.
 - When a workflow requires Craft, Domain, and Skeptic audits, run them in three separate fresh sibling sessions against one frozen draft. Consolidate afterward and perform one full rewrite.
+- Final QA decomposes the current task and recipe into atomic acceptance claims. A required claim passes only with observed evidence or a stated review basis; missing evidence is Fail or Blocked.
 - Machine QA stops at Final candidate. Create `final.md` only after explicit human sign-off on the exact candidate is recorded in `qa-report.md`.
 - Creator-voice or personal-perspective work requires a recorded human seed. Public creator-voice sign-off follows manual line review and records that review basis.

@@ -29,7 +29,7 @@ Writing behavior lives in these files. The system is one operating tier; there i
 - `ghostwriter-verify.md`: produces `claim-audit.md`; technical-editor pass
 - `ghostwriter-editorial-audit.md`: produces three isolated lens audits and `revision-brief.md`
 - `ghostwriter-copyedit.md`: produces `edited-draft.md` and `copyedit-report.md`; line-editing pass
-- `ghostwriter-qa.md`: produces `qa-report.md`; machine QA plus human-sign-off finalization boundary
+- `ghostwriter-qa.md`: produces `qa-report.md`; task-completion evidence, machine quality gates, and human-sign-off finalization boundary
 - `ghosteditor.md`: post-edit learning loop
 
 **Templates** (`source/templates/`): `stream-manifest-template.md`, `style-brief-template.md`, `audience-brief-template.md`, `format-brief-template.md`, `brand-context-template.md`, `claims-policy-template.md`, `workflow-recipe-template.md`, `learnings-template.md`, `corpus-readme-template.md`, `source-policy-template.md`, `source-packet-template.md`, `content-plan-template.md`, `verification-handoff-template.md`, `claim-audit-template.md`, `editorial-lens-audit-template.md`, `revision-brief-template.md`, `copyedit-report-template.md`, `qa-report-template.md`, `piece-learnings-template.md`, `illustrations-suggestions-template.md`, `metrics-template.md`.
@@ -163,7 +163,7 @@ Loading the full set of modules and stream artifacts for an onboarded stream run
 - Copyediting a draft: load `betterwords.md`, `ghostwriter-copyedit.md`, the draft, and any available style/audience/format/brand/claims/claim-audit artifacts.
 - Running an editorial lens: load `ghostwriter-editorial-audit.md`, the frozen draft, and only that lens's required inputs. Use one fresh session each for Craft, Domain, and Skeptic. Never load sibling lens outputs.
 - Consolidating editorial audits: open a fourth fresh session with `ghostwriter-editorial-audit.md`, all three lens audits, the claim audit when required, and the shared frozen-draft identity. Output `revision-brief.md`.
-- Running final QA: load `betterwords.md`, `ghostwriter-qa.md`, the candidate draft, workflow recipe, relevant stream artifacts, and status artifacts (`craft-audit.md`, `domain-audit.md`, `skeptic-audit.md`, `revision-brief.md`, `claim-audit.md`, `copyedit-report.md`, `metrics.md`) when required. Finalization also needs explicit human sign-off tied to the exact candidate.
+- Running final QA: open a fresh session when possible and load `betterwords.md`, `ghostwriter-qa.md`, the current task, candidate draft and identity, workflow recipe, relevant stream artifacts, status artifacts (`craft-audit.md`, `domain-audit.md`, `skeptic-audit.md`, `revision-brief.md`, `claim-audit.md`, `copyedit-report.md`, `metrics.md`) when required, and any explicit completion claims from the producing session. Prefer read-only tools. Finalization also needs explicit human sign-off tied to the exact candidate.
 
 ## Recommended folder structure
 
@@ -310,7 +310,7 @@ Some users run writing tasks across two or three platforms in sequence. A common
 6. **Consolidation:** after every required audit finishes, open a new session and produce `revision-brief.md`.
 7. **One rewrite:** run `ghostwriter-draft` in Consolidated rewrite mode once. Output: `revised-draft.md`.
 8. **Re-verification and copyedit:** re-verify factual changes, then run bounded Light copyedit. Re-verify again only if Light copyedit produced claim-change warnings.
-9. **Final QA:** run `ghostwriter-qa`. Passing machine gates produces Final candidate and `qa-report.md`.
+9. **Final QA:** run `ghostwriter-qa` in a fresh session when possible. Decompose the current task and recipe into atomic acceptance claims, cite observed evidence or a stated review basis for every required claim, then run the remaining quality gates. Passing task completion and machine gates produces Final candidate and `qa-report.md`.
 10. **Human sign-off:** an authorized human approves the exact candidate recorded in `qa-report.md`; only then create `final.md`. Public creator-voice work requires manual line review and a recorded review basis.
 11. **Post-edit:** compare the final model candidate with the human-approved final in `ghosteditor`; record `piece-learnings.md` and propose approved stream-level additions to `learnings.md`.
 
@@ -326,6 +326,7 @@ Multi-platform workflows require multiple subscriptions and significant orchestr
 - **Stale briefs.** Briefs drift from current preferences over time if not refreshed. Symptom: drafts follow the brief but feel off. Solution: refresh affected briefs, or run `ghosteditor` to surface drift.
 - **Stale brand or claims policy.** Product, offer, or proof points change but `brand-context.md` or `claims-policy.md` still looks active. Symptom: drafts use old positioning or unsafe claims. Solution: refresh with `ghostwriter-brand` and mark old claims stale.
 - **Workflow drift.** A stream repeatedly skips verification, copyedit, or QA because the recipe does not match actual risk. Symptom: recurring late-stage fixes. Solution: refresh the workflow recipe.
+- **False completion.** A delivery says the requested work is done, but files, statuses, measurements, or receipts do not prove it. Solution: keep an atomic task-completion ledger in `qa-report.md`; a required claim without usable evidence is Fail or Blocked.
 - **Lens contamination.** Craft sees Domain findings, or Skeptic reacts to Craft. Symptom: three reports converge on the same framing and lose independent pressure. Solution: rerun each lens in a separate fresh session against the frozen draft, then consolidate afterward.
 - **Rewrite multiplication.** Each audit triggers its own rewrite. Symptom: claim drift, voice flattening, and no stable version to verify. Solution: finish all audits, produce one `revision-brief.md`, then rewrite once.
 - **Premature finalization.** Machine QA creates `final.md` without human approval. Solution: stop at Final candidate and record explicit sign-off on the exact candidate in `qa-report.md`.

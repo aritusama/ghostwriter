@@ -1,6 +1,6 @@
-<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-07-17"> -->
+<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-07-28"> -->
 
-Version 0.1. Last updated 2026-07-17. Stable filename: `product-email-workflow.md`.
+Version 0.1. Last updated 2026-07-28. Stable filename: `product-email-workflow.md`.
 
 Default recipe for product emails, launch emails, lifecycle emails, sales emails, and newsletter-style product updates.
 
@@ -29,7 +29,7 @@ Use for email copy where brand context, offer clarity, audience fit, compliance,
 | 3 | `ghostwriter-draft` | task, brand context, claims policy, briefs, source packet, plan | `draft.md` | Do not invent offer details |
 | 4 | `ghostwriter-verify` | draft, source packet | `claim-audit.md`, optional `revised-draft.md` | Required for product, pricing, availability, or comparative claims |
 | 5 | `ghostwriter-copyedit` | verified/revised draft, briefs, claim audit | `edited-draft.md`, `copyedit-report.md` | Standard by default |
-| 6 | `ghostwriter-qa` | edited draft, reports, brand context, claims policy, metrics | `qa-report.md`, Final candidate status | Required before human sign-off |
+| 6 | `ghostwriter-qa` | current task, this recipe, edited draft, reports, brand context, claims policy, metrics | `qa-report.md`, Final candidate status | Required before human sign-off |
 | 7 | Human sign-off | exact QA-checked candidate, `qa-report.md` | `final.md` | Explicit authorized approval required |
 
 ## Verification rules
@@ -43,17 +43,18 @@ Conditional. Use the three isolated lenses for long-form launch emails, complex 
 
 ## QA gates
 
-| Gate | Required? | Pass condition | Failure route |
-|---|---|---|---|
-| Brand context | Yes | Product facts, names, and offer language match `brand-context.md` | `ghostwriter-brand` or targeted revision |
-| Claims policy | Yes | Product and outcome claims are allowed and properly qualified | `ghostwriter-verify` or targeted revision |
-| Audience fit | Yes | Segment assumptions and CTA match `audience.md` or task | targeted revision |
-| Format | Yes | Subject line, preview text, body, CTA, and footer/disclaimer requirements match `format.md` or task | targeted revision |
-| Verification status | Conditional | Required verification complete | `ghostwriter-verify` |
-| Copyedit status | Yes | Copyedit complete with no unresolved claim-change warnings | `ghostwriter-copyedit` or `ghostwriter-verify` |
-| Metrics | Conditional | Subject/preheader/body limits measured when specified | update `metrics.md` |
+| Gate | Required? | Pass condition | Evidence or oracle | Failure route |
+|---|---|---|---|---|
+| Task completion | Yes | Every required atomic acceptance claim from the current task and this recipe passes | Task-completion ledger with artifact contents and identities, statuses, measured outputs, receipts, or stated review bases | Owning module or human decision |
+| Brand context | Yes | Product facts, names, and offer language match `brand-context.md` | Candidate excerpts plus `brand-context.md` references | `ghostwriter-brand` or targeted revision |
+| Claims policy | Yes | Product and outcome claims are allowed and properly qualified | Candidate claims plus policy and source references | `ghostwriter-verify` or targeted revision |
+| Audience fit | Yes | Segment assumptions and CTA match `audience.md` or task | Candidate excerpts plus audience or task reference | targeted revision |
+| Format | Yes | Subject line, preview text, body, CTA, and footer/disclaimer requirements match `format.md` or task | Candidate fields plus format or task reference | targeted revision |
+| Verification status | Conditional | Required verification complete | `claim-audit.md` status tied to the candidate version | `ghostwriter-verify` |
+| Copyedit status | Yes | Copyedit complete with no unresolved claim-change warnings | `copyedit-report.md` status and warning list | `ghostwriter-copyedit` or `ghostwriter-verify` |
+| Metrics | Conditional | Subject/preheader/body limits measured when specified | Current `metrics.md` values and counted scope | update `metrics.md` |
 
 ## Final status rules
-Passing offer, CTA, claims, verification, copyedit, and QA gates produces Final candidate. Create `final.md` only after explicit human sign-off on the exact candidate. Do not waive pricing, legal, availability, safety, compliance, or human-sign-off blockers.
+Passing task-completion, offer, CTA, claims, verification, copyedit, and QA gates produces Final candidate. Create `final.md` only after explicit human sign-off on the exact candidate. Do not waive pricing, legal, availability, safety, compliance, or human-sign-off blockers.
 
 <!-- </artifact> -->

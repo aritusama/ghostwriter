@@ -2,7 +2,7 @@
 
 Version 0.1. Last updated 2026-07-28. Stable filename: `ghostwriter-qa.md`.
 
-Final quality gate for a piece. Checks the edited draft against required stream artifacts, piece artifacts, workflow recipe, measured constraints, duplication risk, and optional external QA signals. A passing machine QA produces a Final candidate. `final.md` requires explicit human sign-off on that exact candidate.
+Final quality gate for a piece. Checks task completion and the edited draft against required stream artifacts, piece artifacts, workflow recipe, measured constraints, duplication risk, and optional external QA signals. A passing machine QA produces a Final candidate. `final.md` requires explicit human sign-off on that exact candidate.
 
 <scope>
 
@@ -23,6 +23,7 @@ Required:
 Strongly recommended:
 - `stream-manifest.md`
 - workflow recipe if one applies
+- explicit completion claims or delivery summary from the producing session, if available
 - `brand-context.md` if available
 - `claims-policy.md` if available
 - `style.md`
@@ -54,49 +55,54 @@ Optional external QA inputs:
 <process>
 
 1. Identify the candidate draft and the recipe or task requirements.
-2. Check required artifacts exist for the selected workflow.
-3. Check status gates:
+2. Decompose the current task, applicable workflow recipe, and any explicit completion claims into atomic acceptance claims. Each claim must state whether it is required and be narrow enough to evaluate independently.
+3. Identify the evidence or oracle for each acceptance claim. Prefer exact artifact paths and contents, candidate or artifact hashes, recorded statuses, measured outputs, source receipts, command results, or human review records. A producing agent's statement remains unverified until direct evidence supports it.
+4. Check each required acceptance claim against observed evidence. Use Pass or Fail when the evidence decides it. Use Blocked when a required claim has no usable oracle or required evidence is missing. For judgment-based claims, state the review basis instead of presenting the result as deterministic.
+5. Check required artifacts exist for the selected workflow.
+6. Check status gates:
    - required Craft, Domain, Skeptic, claim audits, and consolidation complete against the same frozen draft?
    - consolidated rewrite complete, with no second structural rewrite?
    - verification required and complete?
    - copyedit required and complete?
    - unresolved claim-change warnings?
    - metrics required and measured?
-4. Run brand gate:
+7. Run brand gate:
    - brand identity and positioning match `brand-context.md`
    - approved terminology used
    - banned terminology absent
    - boilerplate and naming rules followed
-5. Run claims gate:
+8. Run claims gate:
    - claims comply with `claims-policy.md`
    - source-bound claims are supported by the source packet or current source
    - forbidden, stale, unknown, or unqualified claims are absent
-6. Run style/audience/format gate:
+9. Run style/audience/format gate:
    - `style.md` applied without pastiche
    - `audience.md` matched explanation depth and assumptions
    - `format.md` structure and length requirements followed
-7. Run Betterwords gate:
+10. Run Betterwords gate:
    - hard-banned patterns absent
    - AI-polish clusters controlled
    - evidence and uncertainty preserved
-8. Run duplication gate where previous pieces or samples are available:
+11. Run duplication gate where previous pieces or samples are available:
    - direct reuse
    - near-quote
    - recycled paragraph shape
    - repeated conclusions, examples, or stock openings
-9. Read external QA inputs if provided. Treat them as signals, not automatic truth.
-10. Assign each gate Pass / Pass with qualifications / Fail / Not applicable / Blocked.
-11. Route failures:
+12. Read external QA inputs if provided. Treat them as signals, not automatic truth.
+13. Assign each gate Pass / Pass with qualifications / Fail / Not applicable / Blocked.
+14. Route failures:
+   - incomplete requested work -> the module or human action that owns the failed acceptance claim
    - factual or source issue -> `ghostwriter-verify` or `ghostwriter-sources`
    - language issue -> `ghostwriter-copyedit`
    - brand or claims artifact issue -> `ghostwriter-brand`
    - format issue -> `ghostwriter-format` or targeted revision
    - workflow issue -> `ghostwriter-workflow`
    - length issue -> count and revise
-12. Produce `qa-report.md` using `qa-report-template`.
-13. When required gates pass, mark the checked candidate `Final candidate`. Do not create `final.md` yet.
-14. Create `final.md` only after an authorized human explicitly approves the exact candidate version and the sign-off, review basis, and any required public creator-voice line review are recorded in `qa-report.md`.
-15. If the candidate changed after QA or sign-off, mark the sign-off stale. Re-run affected gates; material claim changes require re-verification before a new sign-off.
+15. Route repairs through the workflow's existing rewrite, verify-copyedit, and human-decision limits. Do not create a separate automatic retry loop for task completion.
+16. Produce `qa-report.md` using `qa-report-template`.
+17. When required gates pass, mark the checked candidate `Final candidate`. Do not create `final.md` yet.
+18. Create `final.md` only after an authorized human explicitly approves the exact candidate version and the sign-off, review basis, and any required public creator-voice line review are recorded in `qa-report.md`.
+19. If the candidate changed after QA or sign-off, mark the sign-off stale. Re-run affected gates; material claim changes require re-verification before a new sign-off.
 
 </process>
 
@@ -106,6 +112,7 @@ Primary:
 - `qa-report.md`
 
 Optional:
+- task-completion ledger inside `qa-report.md`
 - Final candidate status for the checked candidate when required gates pass
 - `final.md` only when required gates pass and human sign-off is current
 - targeted reroute note if a gate fails
@@ -125,6 +132,20 @@ For stream work, save `qa-report.md` in the current piece folder. Do not leave f
 - **Waived by user**: user explicitly waived a non-safety, non-truth gate.
 
 </gate_status_labels>
+
+<task_completion_policy>
+
+Task completion answers whether the requested work and required workflow steps actually happened. It is separate from `ghostwriter-verify`, which checks factual claims inside the candidate against sources.
+
+Rules:
+- Build the acceptance claim list from the current task and applicable workflow recipe. Add explicit producing-agent completion claims when they are supplied in the handoff; do not scan a full session transcript by default.
+- A Pass cites observed evidence. File existence proves only existence; inspect content, status, identity, or measured output when the claim requires more.
+- Keep deterministic evidence separate from editorial judgment. A judgment-based claim records its review basis.
+- A required claim with no usable oracle or missing evidence receives Blocked.
+- When the platform supports session isolation, run task-completion QA in a fresh session with read-only access to the current task, recipe, exact candidate identity, and required artifacts. Treat prompt-only tool restrictions as advisory rather than a security boundary.
+- QA reports and routes failures. It does not repair the candidate or add another retry loop.
+
+</task_completion_policy>
 
 <human_signoff_policy>
 
@@ -167,6 +188,9 @@ Use external QA results as follows:
 - Do not use AI-detection scores as a target for rewriting.
 - Do not waive truth, source, legal, safety, or authorship-disclosure blockers.
 - Do not let external QA override stronger local evidence.
+- Do not mark requested work complete from a producing agent's statement alone.
+- Do not treat file existence as proof of file contents, status, or candidate identity.
+- Do not add a separate task-completion repair loop; use the workflow's existing limits.
 - Do not rewrite silently during QA. Route fixes to the right module.
 - Do not update durable stream artifacts based on QA findings without approval.
 
@@ -175,19 +199,21 @@ Use external QA results as follows:
 <self_check>
 
 1. Candidate draft identified?
-2. Required workflow gates known?
-3. Verification and copyedit status checked?
-4. Brand context and claims policy checked where available?
-5. Style, audience, and format checked?
-6. Betterwords risks checked?
-7. Duplication risk checked where relevant?
-8. Metrics checked if length matters?
-9. External QA recorded without overclaiming?
-10. Gate statuses and routing decisions specific?
-11. Passing machine QA resulted in Final candidate rather than `final.md`?
-12. Human sign-off recorded against the exact candidate before `final.md` creation?
-13. Candidate changes after QA or sign-off routed through affected checks?
-14. Review basis recorded, including manual line-review confirmation for public creator-voice work?
+2. Current task and applicable recipe decomposed into atomic acceptance claims?
+3. Every required acceptance claim backed by observed evidence, a stated review basis, or an honest Blocked status?
+4. Required workflow gates known?
+5. Verification and copyedit status checked?
+6. Brand context and claims policy checked where available?
+7. Style, audience, and format checked?
+8. Betterwords risks checked?
+9. Duplication risk checked where relevant?
+10. Metrics checked if length matters?
+11. External QA recorded without overclaiming?
+12. Gate statuses and routing decisions specific?
+13. Passing machine QA resulted in Final candidate rather than `final.md`?
+14. Human sign-off recorded against the exact candidate before `final.md` creation?
+15. Candidate changes after QA or sign-off routed through affected checks?
+16. Review basis recorded, including manual line-review confirmation for public creator-voice work?
 
 </self_check>
 

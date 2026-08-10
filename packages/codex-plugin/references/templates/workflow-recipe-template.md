@@ -72,16 +72,19 @@ No durable update without user approval.
 <!-- <qa_gates required="true"> -->
 ## QA gates
 
-| Gate | Required? | Pass condition | Failure route |
-|---|---|---|---|
-| Editorial audit | Yes / No / Conditional | [required audits share one draft, consolidation ready, one rewrite completed] | `ghostwriter-editorial-audit` / human decision |
-| Brand context | Yes / No | [condition] | [module] |
-| Claims policy | Yes / No | [condition] | [module] |
-| Verification status | Yes / No | [condition] | [module] |
-| Copyedit status | Yes / No | [condition] | [module] |
-| Metrics | Yes / No | [condition] | [module] |
-| Duplication | Yes / No | [condition] | [module] |
-| External QA | Yes / No | [condition] | [module] |
+Every required gate names observable evidence or a review basis. If a required gate has no usable oracle, its fallback is Blocked or human decision.
+
+| Gate | Required? | Pass condition | Evidence or oracle | Failure route |
+|---|---|---|---|---|
+| Task completion | Yes | Every required atomic acceptance claim from the current task and this recipe passes | [artifact path and content, hash, status, measured output, receipt, command result, or stated review basis] | [owning module / human decision] |
+| Editorial audit | Yes / No / Conditional | [required audits share one draft, consolidation ready, one rewrite completed] | [draft identities, audit statuses, revision brief, rewrite record] | `ghostwriter-editorial-audit` / human decision |
+| Brand context | Yes / No | [condition] | [candidate evidence plus context reference] | [module] |
+| Claims policy | Yes / No | [condition] | [candidate claim plus policy/source reference] | [module] |
+| Verification status | Yes / No | [condition] | [claim audit tied to candidate version] | [module] |
+| Copyedit status | Yes / No | [condition] | [copyedit report and warning status] | [module] |
+| Metrics | Yes / No | [condition] | [measured value and counted scope] | [module] |
+| Duplication | Yes / No | [condition] | [comparison result and corpus scope] | [module] |
+| External QA | Yes / No | [condition] | [dated report tied to candidate] | [module] |
 
 <!-- </qa_gates> -->
 
@@ -92,7 +95,7 @@ No durable update without user approval.
 
 <!-- <final_status_rules required="true"> -->
 ## Final status rules
-[Conditions for Final candidate / Final / Blocked. Machine QA may produce Final candidate only. `final.md` requires explicit human sign-off on the exact candidate. State which machine gates can be waived and which cannot.]
+[Conditions for Final candidate / Final / Blocked. Every required task-completion acceptance claim must pass. Machine QA may produce Final candidate only. `final.md` requires explicit human sign-off on the exact candidate. State which machine gates can be waived and which cannot.]
 <!-- </final_status_rules> -->
 
 <!-- <human_signoff_rule required="true"> -->

@@ -36,7 +36,7 @@ Use for medium or long prose where structure, evidence, voice, and final editori
 | 7 | `ghostwriter-verify` Re-verification | revised draft, source packet, claim audit, revision brief | re-verification output | Required when factual claims were changed or repaired |
 | 8 | `ghostwriter-copyedit` Light | revised and re-verified draft, briefs, revision brief | `edited-draft.md`, `copyedit-report.md` | Bounded line pass; no second structural rewrite |
 | 9 | `ghostwriter-verify` | edited draft, copyedit report | re-verification output | Required only if Light copyedit created claim-change warnings |
-| 10 | `ghostwriter-qa` | edited draft, audits, reports, briefs, brand context, claims policy, metrics | `qa-report.md`, Final candidate status | Required before human sign-off |
+| 10 | `ghostwriter-qa` | current task, this recipe, edited draft, audits, reports, briefs, brand context, claims policy, metrics | `qa-report.md`, Final candidate status | Required before human sign-off |
 | 11 | Human sign-off | exact QA-checked candidate, `qa-report.md` | `final.md` | Explicit authorized approval required; machine QA cannot finalize |
 
 ## Human contribution rules
@@ -63,18 +63,19 @@ Light copyedit after the consolidated rewrite. The Craft audit and one rewrite c
 
 ## QA gates
 
-| Gate | Required? | Pass condition | Failure route |
-|---|---|---|---|
-| Editorial audit | Yes | Three isolated lens audits share one frozen draft, required claim audit included, revision brief ready, one rewrite completed | `ghostwriter-editorial-audit` or human decision |
-| Brand context | Conditional | Brand facts, names, and terminology match `brand-context.md` | `ghostwriter-brand` or targeted revision |
-| Claims policy | Conditional | No forbidden, stale, or unsupported brand claims | `ghostwriter-brand`, `ghostwriter-sources`, or `ghostwriter-verify` |
-| Verification status | Conditional | Required verification is complete | `ghostwriter-verify` |
-| Copyedit status | Yes | Copyedit complete with no unresolved claim-change warnings | `ghostwriter-copyedit` or `ghostwriter-verify` |
-| Metrics | Conditional | Counts measured when length matters | update `metrics.md` and revise if needed |
-| Duplication | Conditional | No unplanned near-reuse from prior pieces | targeted revision |
-| External QA | Optional | Tool-specific threshold passes, if configured | route by issue type |
+| Gate | Required? | Pass condition | Evidence or oracle | Failure route |
+|---|---|---|---|---|
+| Task completion | Yes | Every required atomic acceptance claim from the current task and this recipe passes | Task-completion ledger with artifact contents and identities, statuses, measured outputs, receipts, or stated review bases | Owning module or human decision |
+| Editorial audit | Yes | Three isolated lens audits share one frozen draft, required claim audit included, revision brief ready, one rewrite completed | Matching draft identities in lens and claim audits, `revision-brief.md`, and rewrite record | `ghostwriter-editorial-audit` or human decision |
+| Brand context | Conditional | Brand facts, names, and terminology match `brand-context.md` | Candidate excerpts plus `brand-context.md` references | `ghostwriter-brand` or targeted revision |
+| Claims policy | Conditional | No forbidden, stale, or unsupported brand claims | Candidate claims plus policy and source references | `ghostwriter-brand`, `ghostwriter-sources`, or `ghostwriter-verify` |
+| Verification status | Conditional | Required verification is complete | `claim-audit.md` status tied to the candidate version | `ghostwriter-verify` |
+| Copyedit status | Yes | Copyedit complete with no unresolved claim-change warnings | `copyedit-report.md` status and warning list | `ghostwriter-copyedit` or `ghostwriter-verify` |
+| Metrics | Conditional | Counts measured when length matters | Current `metrics.md` values and counted scope | update `metrics.md` and revise if needed |
+| Duplication | Conditional | No unplanned near-reuse from prior pieces | Comparison result and corpus scope | targeted revision |
+| External QA | Optional | Tool-specific threshold passes, if configured | Dated report tied to the candidate | route by issue type |
 
 ## Final status rules
-Passing verification, editorial-audit, copyedit, and QA gates produces Final candidate. Create `final.md` only after an authorized human explicitly approves the exact candidate and `qa-report.md` records the sign-off. For public creator-voice work, the report must also record the manual line-review basis. Truth, source, safety, legal, authorship-disclosure, and human-sign-off blockers cannot be waived by the model.
+Passing task-completion, verification, editorial-audit, copyedit, and QA gates produces Final candidate. Create `final.md` only after an authorized human explicitly approves the exact candidate and `qa-report.md` records the sign-off. For public creator-voice work, the report must also record the manual line-review basis. Truth, source, safety, legal, authorship-disclosure, and human-sign-off blockers cannot be waived by the model.
 
 <!-- </artifact> -->

@@ -39,7 +39,7 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 - `ghostwriter-verify.md`: audits claims against the source packet
 - `ghostwriter-editorial-audit.md`: runs isolated Craft, Domain, and Skeptic audits and consolidates them into one revision brief
 - `ghostwriter-copyedit.md`: line-edits and copyedits the draft
-- `ghostwriter-qa.md`: runs machine quality gates, marks Final candidate, and records human sign-off before `final.md`
+- `ghostwriter-qa.md`: proves task completion against observed evidence, runs final quality gates, marks Final candidate, and records human sign-off before `final.md`
 - `ghosteditor.md`: post-edit learning loop
 
 **Templates** (`source/templates/`):
@@ -54,7 +54,7 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 - `verification-handoff-template.md`, `claim-audit-template.md`: verify-module artifacts
 - `editorial-lens-audit-template.md`, `revision-brief-template.md`: isolated lens and audit-consolidation artifacts
 - `copyedit-report-template.md`: copyedit-module artifact
-- `qa-report-template.md`: final QA gate artifact
+- `qa-report-template.md`: final QA artifact with task-completion evidence and gate results
 - `piece-learnings-template.md`: piece-local learning candidates before stream-level approval
 - `illustrations-suggestions-template.md`: visual placeholders and external illustration tasks
 - `metrics-template.md`: measured character and word counts
@@ -183,6 +183,14 @@ If the difference is real, continue. If not, file the system and move on.
 4. After all required audits finish, open a consolidation session. Produce `revision-brief.md`.
 5. Open one rewrite session and produce `revised-draft.md`. Do not rewrite after each audit.
 6. Re-verify factual changes, run bounded Light copyedit, then QA. QA can mark Final candidate; an authorized human must approve the exact candidate before `final.md` is created. For public creator-voice work, approval follows manual line review and records that review basis.
+
+**Running final QA:**
+
+1. Load the current task, applicable workflow recipe, exact candidate identity, required stream and piece artifacts, and any explicit completion claims from the producing session.
+2. In a fresh QA session when the platform supports it, split the task and recipe into atomic acceptance claims.
+3. Record observed evidence for every required claim: artifact content and identity, status, measured output, source receipt, command result, or a stated review basis for judgment-based requirements. A completion statement alone does not pass a claim.
+4. Mark a required claim Blocked when no usable oracle exists or evidence is missing. Route failures through the workflow's existing module and rewrite limits.
+5. Passing task completion and the remaining QA gates produces Final candidate. Human sign-off on that exact candidate remains required for `final.md`.
 
 **Learning from edits:**
 

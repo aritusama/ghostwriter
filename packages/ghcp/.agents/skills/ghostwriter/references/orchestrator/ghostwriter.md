@@ -51,7 +51,7 @@ Four artifact lifetimes:
 - `revised-draft.md`: the one full rewrite produced from `revision-brief.md`, or a targeted repaired draft outside the audit workflow
 - `copyedit-report.md`: copyedit output, claim-change warnings, status
 - `edited-draft.md`: copyedited draft
-- `qa-report.md`: final quality gate report across brand, claims, style, verification, copyedit, metrics, duplication, and external QA signals
+- `qa-report.md`: final quality gate report across task completion, brand, claims, style, verification, copyedit, metrics, duplication, and external QA signals
 - `final.md`: human-approved final artifact; machine QA alone produces Final candidate status
 - `piece-learnings.md`: piece-level learning signals from user edits, manual file edits, copyedit, verification, and post-edit comparison
 - `illustrations-suggestions.md`: optional non-text visual brief and in-text placeholder registry
@@ -136,7 +136,7 @@ Onboarding sessions are for stream artifacts and reference preparation. Do not d
 
 **Copyedit**: user asks to proofread, polish, line edit, copyedit, літредагувати, make less AI-written, improve flow, improve clarity, or run a final language pass. Route to `ghostwriter-copyedit`. If factual verification is required and missing, mark status honestly.
 
-**QA**: user asks whether a piece is ready to publish, wants final checks, wants brand/claim/style/workflow gates checked, or a workflow recipe requires final QA. Route to `ghostwriter-qa`. Passing machine QA produces Final candidate; finalization waits for human sign-off.
+**QA**: user asks whether a piece is ready to publish, wants final checks, wants requested work proven complete, wants brand/claim/style/workflow gates checked, or a workflow recipe requires final QA. Route to `ghostwriter-qa`. Passing machine QA produces Final candidate; finalization waits for human sign-off.
 
 **Post-edit**: user provides model draft and human-edited final. Route to `ghosteditor` for learning extraction.
 
@@ -172,6 +172,7 @@ Onboarding sessions are for stream artifacts and reference preparation. Do not d
 | "Proofread / polish / line edit / copyedit / літредагуй / make less AI-written" | `ghostwriter-copyedit` |
 | "Final editorial pass" | `ghostwriter-copyedit` after verification if factual |
 | "Final QA / ready to publish / check gates" | `ghostwriter-qa` |
+| "Verify that everything requested was completed" | `ghostwriter-qa` task-completion gate |
 | "Approve this candidate / sign off / make final" | `ghostwriter-qa` finalization; record human sign-off on the exact candidate before creating `final.md` |
 | "Compare draft vs published version" | `ghosteditor` |
 | "This keeps coming out wrong" | Diagnose: style, audience, format, sources, draft, verify, copyedit, or learnings |
@@ -196,7 +197,7 @@ For publication-quality medium or long factual prose when the editorial-audit wo
 11. Re-verify the revised draft when factual claims were repaired or changed.
 12. Run bounded Light copyedit. Do not start a second structural rewrite.
 13. If copyedit created claim-change warnings, return to `ghostwriter-verify` in Re-verification mode.
-14. Run `ghostwriter-qa` when the workflow requires final QA, when brand/claims gates matter, or when the user asks for publication readiness.
+14. Run `ghostwriter-qa` when the workflow requires final QA, when brand/claims gates matter, or when the user asks for publication readiness. QA decomposes the current task and recipe into atomic acceptance claims and records observed evidence for each required claim.
 15. When machine gates pass, mark the exact checked draft Final candidate.
 16. Create `final.md` only after an authorized human explicitly signs off on that exact candidate and the sign-off is recorded in `qa-report.md`.
 
@@ -333,6 +334,8 @@ The three editorial lenses have a stricter contract:
 4. Run claim Audit-only verification as another sibling against that same draft when factual claims require it.
 5. Consolidate only after every required audit completes and draft identity matches.
 6. Run one full rewrite from `revision-brief.md`. Do not rewrite after each audit.
+
+When final QA checks task completion and the environment supports session isolation, run QA in a fresh session with the current task, applicable recipe, exact candidate identity, required artifacts, and any explicit completion claims from the producing session. Prefer read-only tools and direct artifact or command evidence. The QA session reports and routes failures; it does not repair the candidate.
 
 </execution_isolation>
 
@@ -524,15 +527,16 @@ Before delivering a draft:
 14. For stream work, was the draft saved to the current piece folder rather than only pasted in chat?
 
 Before delivering final:
-1. Verification complete or explicitly not required?
-2. Required claim fixes applied?
-3. Required editorial audits completed against one frozen draft and consolidated before the single rewrite?
-4. Copyedit complete or explicitly not required?
-5. No unresolved claim-change warnings from copyedit?
-6. Required QA gates passed or valid non-truth waiver recorded?
-7. Human sign-off current for the exact candidate?
-8. `final.md` status justified?
-9. If counts were requested or constrained, were they measured rather than estimated?
+1. Every required task-completion acceptance claim passed with observed evidence or a stated review basis?
+2. Verification complete or explicitly not required?
+3. Required claim fixes applied?
+4. Required editorial audits completed against one frozen draft and consolidated before the single rewrite?
+5. Copyedit complete or explicitly not required?
+6. No unresolved claim-change warnings from copyedit?
+7. Required QA gates passed or valid non-truth waiver recorded?
+8. Human sign-off current for the exact candidate?
+9. `final.md` status justified?
+10. If counts were requested or constrained, were they measured rather than estimated?
 
 </self_check>
 

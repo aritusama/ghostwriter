@@ -10,7 +10,7 @@ Piece-level final quality gate report. Produced by `ghostwriter-qa`.
 <!-- <owner required="true">[User / team / publication / project]</owner> -->
 <!-- <created required="true">[YYYY-MM-DD]</created> -->
 <!-- <last_updated required="true">[YYYY-MM-DD]</last_updated> -->
-<!-- <source_basis required="true">[Candidate draft, workflow recipe, stream artifacts, verification/copyedit reports, external QA if any]</source_basis> -->
+<!-- <source_basis required="true">[Current task, candidate draft, workflow recipe, explicit completion claims if supplied, stream artifacts, verification/copyedit reports, external QA if any]</source_basis> -->
 <!-- </metadata> -->
 
 <!-- <update_rule> -->
@@ -33,6 +33,18 @@ Piece artifact. Do not convert QA findings into durable stream rules without use
 [Recipe used, or "No workflow recipe used."]
 <!-- </workflow_recipe> -->
 
+<!-- <task_completion required="true"> -->
+## Task completion
+
+Break the current task and applicable recipe into atomic acceptance claims. Include explicit completion claims from the producing session when supplied. A completion statement remains unverified until this table cites observed evidence.
+
+| Acceptance claim | Required? | Observed evidence or review basis | Status | Route |
+|---|---|---|---|---|
+| [one proposition with an unambiguous result] | Yes / No | [artifact path and content, hash, recorded status, measured output, receipt, command result, or stated judgment basis] | Pass / Fail / Blocked / Not applicable | [none / owning module / human decision] |
+
+Required claims need observed evidence or a stated review basis. Use Blocked when a required claim has no usable oracle or required evidence is missing.
+<!-- </task_completion> -->
+
 <!-- <status_inputs required="true"> -->
 ## Status inputs
 
@@ -51,18 +63,19 @@ Piece artifact. Do not convert QA findings into durable stream rules without use
 <!-- <gate_results required="true"> -->
 ## Gate results
 
-| Gate | Status | Finding | Route |
-|---|---|---|---|
-| Editorial audit and one-rewrite contract | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [same frozen draft, independent sessions, consolidated brief, one rewrite] | [none / editorial audit / human decision] |
-| Brand context | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| Claims policy | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| Style, audience, format | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| Betterwords | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| Verification status | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| Copyedit status | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| Duplication | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| Metrics | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
-| External QA | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [finding] | [none / module] |
+| Gate | Status | Evidence or review basis | Finding | Route |
+|---|---|---|---|---|
+| Task completion | Pass / Fail / Blocked / Not applicable | [task-completion ledger] | [all required acceptance claims passed / failed or blocked claims] | [none / owning module / human decision] |
+| Editorial audit and one-rewrite contract | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [matching draft identities, audit statuses, revision brief, rewrite record] | [same frozen draft, independent sessions, consolidated brief, one rewrite] | [none / editorial audit / human decision] |
+| Brand context | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [candidate excerpt and context reference] | [finding] | [none / module] |
+| Claims policy | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [candidate claim and policy/source reference] | [finding] | [none / module] |
+| Style, audience, format | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [candidate evidence and brief reference or review basis] | [finding] | [none / module] |
+| Betterwords | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [exact excerpt, rule reference, or clean check] | [finding] | [none / module] |
+| Verification status | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [claim audit tied to candidate version] | [finding] | [none / module] |
+| Copyedit status | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [copyedit report and warning status] | [finding] | [none / module] |
+| Duplication | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [comparison result and corpus scope] | [finding] | [none / module] |
+| Metrics | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [measured value and counted scope] | [finding] | [none / module] |
+| External QA | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [dated report tied to candidate] | [finding] | [none / module] |
 
 <!-- </gate_results> -->
 
@@ -112,7 +125,7 @@ Machine QA can mark the candidate Final candidate. `final.md` requires Approved 
 
 <!-- <qa_decision required="true"> -->
 ## QA decision
-Pass / Pass with qualifications / Fail / Blocked.
+Pass / Pass with qualifications / Fail / Blocked. A required task-completion claim that is Fail or Blocked prevents Pass.
 <!-- </qa_decision> -->
 
 <!-- <finalization required="true"> -->

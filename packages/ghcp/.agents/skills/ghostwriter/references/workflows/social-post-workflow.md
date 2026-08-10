@@ -1,6 +1,6 @@
-<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-07-17"> -->
+<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-07-28"> -->
 
-Version 0.1. Last updated 2026-07-17. Stable filename: `social-post-workflow.md`.
+Version 0.1. Last updated 2026-07-28. Stable filename: `social-post-workflow.md`.
 
 Default recipe for short social posts, captions, threads, and platform-native updates.
 
@@ -27,7 +27,7 @@ Use for short public posts where speed matters, but voice, brand language, claim
 | 2 | `ghostwriter-draft` | task, briefs, brand context, claims policy, optional source packet | `draft.md` | Mark unverified if factual and no verification ran |
 | 3 | `ghostwriter-verify` | draft, source packet | `claim-audit.md` | Required for factual/high-risk claims |
 | 4 | `ghostwriter-copyedit` | draft or revised draft, briefs | `edited-draft.md`, `copyedit-report.md` | Light or standard depending on risk |
-| 5 | `ghostwriter-qa` | candidate draft, reports, metrics, brand context, claims policy | `qa-report.md`, Final candidate status | Required before human sign-off when post is public |
+| 5 | `ghostwriter-qa` | current task, this recipe, candidate draft, reports, metrics, brand context, claims policy | `qa-report.md`, Final candidate status | Required before human sign-off when post is public |
 | 6 | Human sign-off | exact QA-checked candidate, `qa-report.md` | `final.md` | Explicit authorized approval required |
 
 ## Verification rules
@@ -41,15 +41,16 @@ Skip by default. A stream recipe may require the three isolated lenses for a lon
 
 ## QA gates
 
-| Gate | Required? | Pass condition | Failure route |
-|---|---|---|---|
-| Brand context | Conditional | Brand names, terms, and positioning match `brand-context.md` | targeted revision |
-| Claims policy | Conditional | No forbidden, stale, or unsupported claims | `ghostwriter-verify` or targeted revision |
-| Format | Yes | Platform length, line breaks, CTA, hashtags, and link behavior follow `format.md` or user task | targeted revision |
-| Betterwords | Yes | No hard-banned patterns or synthetic promotional language | `ghostwriter-copyedit` |
-| Metrics | Conditional | Character count measured when platform limit matters | update `metrics.md` |
+| Gate | Required? | Pass condition | Evidence or oracle | Failure route |
+|---|---|---|---|---|
+| Task completion | Yes | Every required atomic acceptance claim from the current task and this recipe passes | Task-completion ledger with candidate contents and identity, statuses, measured outputs, receipts, or stated review bases | Owning module or human decision |
+| Brand context | Conditional | Brand names, terms, and positioning match `brand-context.md` | Candidate excerpts plus `brand-context.md` references | targeted revision |
+| Claims policy | Conditional | No forbidden, stale, or unsupported claims | Candidate claims plus policy and source references | `ghostwriter-verify` or targeted revision |
+| Format | Yes | Platform length, line breaks, CTA, hashtags, and link behavior follow `format.md` or user task | Candidate structure plus format or task reference | targeted revision |
+| Betterwords | Yes | No hard-banned patterns or synthetic promotional language | Exact excerpt and rule reference, or a clean check | `ghostwriter-copyedit` |
+| Metrics | Conditional | Character count measured when platform limit matters | Current `metrics.md` value and counted scope | update `metrics.md` |
 
 ## Final status rules
-Passing public-facing gates produces Final candidate. Create `final.md` only after explicit human sign-off on the exact candidate. Do not publish factual/current claims as final if verification is required and missing.
+Passing task-completion and public-facing gates produces Final candidate. Create `final.md` only after explicit human sign-off on the exact candidate. Do not publish factual/current claims as final if verification is required and missing.
 
 <!-- </artifact> -->

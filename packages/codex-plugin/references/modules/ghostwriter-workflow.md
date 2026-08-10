@@ -2,7 +2,7 @@
 
 Version 0.1. Last updated 2026-07-28. Stable filename: `ghostwriter-workflow.md`.
 
-Builds and applies reusable stream-level workflow recipes. A workflow recipe defines the required inputs, artifact sequence, module routing, quality gates, storage rules, and final status rules for a recurring artifact type.
+Builds and applies reusable stream-level workflow recipes. A workflow recipe defines the required inputs, artifact sequence, module routing, quality gates and their evidence oracles, storage rules, and final status rules for a recurring artifact type.
 
 <scope>
 
@@ -24,6 +24,7 @@ Required:
 - verification and copyedit requirements
 - independent editorial-audit and consolidation requirements
 - final QA requirements
+- task-completion acceptance claims and evidence oracles
 - human sign-off requirement for `final.md`
 - human-contribution rule for creator-voice or personal-perspective artifacts
 
@@ -66,6 +67,7 @@ Useful:
    - heavy
    - Light only after a consolidated audit-guided rewrite
 9. Define QA gates:
+   - task completion against the current task and recipe
    - brand context check
    - claims-policy check
    - style/audience/format check
@@ -73,9 +75,10 @@ Useful:
    - duplication check
    - metrics check
    - external QA check, if configured
-10. Define final status rules and blockers. Passing machine QA yields Final candidate; `final.md` requires explicit human sign-off on the exact candidate. For public creator-voice work, approval follows a manual line review and records that review basis.
-11. Produce `workflows/[recipe-name].md` from `workflow-recipe-template`.
-12. If adding or changing a stream recipe, update `stream-manifest.md` only after user approval.
+10. For every required QA gate, define the observable evidence or review basis that can pass it. If no usable oracle exists, define a Blocked or human-decision fallback.
+11. Define final status rules and blockers. Passing machine QA yields Final candidate; `final.md` requires explicit human sign-off on the exact candidate. For public creator-voice work, approval follows a manual line review and records that review basis.
+12. Produce `workflows/[recipe-name].md` from `workflow-recipe-template`.
+13. If adding or changing a stream recipe, update `stream-manifest.md` only after user approval.
 
 </process>
 
@@ -110,6 +113,7 @@ Recommended first recipes:
 - Do not schedule separate rewrites per audit; consolidate first and rewrite once.
 - Do not let automation turn weak sources into final content.
 - Do not add a workflow recipe that requires unavailable tools without a fallback.
+- Do not define a required QA gate without observable evidence, a stated review basis, or a Blocked fallback.
 - Do not conflate stream workflows with one-off user instructions.
 - Do not update stream recipes without explicit user approval.
 - Do not call a run final unless the recipe's blockers are cleared and an authorized human approved the exact candidate. Machine QA alone yields Final candidate.
@@ -125,10 +129,11 @@ Recommended first recipes:
 3. Module sequence clear enough for another agent to run?
 4. Artifact paths named?
 5. Verification, independent audit, consolidation, one-rewrite, copyedit, and QA rules defined?
-6. Human sign-off boundary and final blockers named?
-7. Relationship to brand context and claims policy stated where relevant?
-8. Durable update approval handled?
-9. Human-contribution rule and, for public creator-voice work, final line-review basis defined?
+6. Task-completion acceptance claims and evidence oracles defined?
+7. Human sign-off boundary and final blockers named?
+8. Relationship to brand context and claims policy stated where relevant?
+9. Durable update approval handled?
+10. Human-contribution rule and, for public creator-voice work, final line-review basis defined?
 
 </self_check>
 

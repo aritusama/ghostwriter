@@ -49,7 +49,7 @@ Templates live in `../../references/templates/`. Load the relevant template only
 8. Use workflow recipes when the stream has a repeatable artifact type or the user asks for a content workflow.
 9. When a workflow requires independent editorial audit, freeze the draft and run Craft, Domain, and Skeptic in three separate fresh sibling sessions. Run claim Audit-only verification alongside them when factual, consolidate all required audits into `revision-brief.md`, then perform one full rewrite.
 10. After the consolidated rewrite, use bounded Light copyedit. A second structural rewrite requires human direction.
-11. Run final QA when the workflow requires publish readiness, brand/claims gates matter, or the user asks whether a piece is ready. Machine QA yields Final candidate only.
+11. Run final QA when the workflow requires publish readiness, brand/claims gates matter, or the user asks whether a piece is ready. In a fresh session when possible, decompose the current task and recipe into atomic acceptance claims and require observed evidence or a stated review basis for every required claim. Machine QA yields Final candidate only.
 12. Create `final.md` only after explicit human sign-off on the exact candidate is recorded in `qa-report.md`. For public creator-voice work, approval follows manual line review and records that review basis.
 13. Keep production text separate from process commentary for medium or long artifacts.
 14. Use hidden XML-like tags in Markdown HTML comments for process artifacts; keep the visible content as normal Markdown.
