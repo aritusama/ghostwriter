@@ -1,6 +1,6 @@
-<module name="ghostwriter-sources" role="piece-evidence-builder" version="0.1" last_updated="2026-07-05">
+<module name="ghostwriter-sources" role="piece-evidence-builder" version="0.1" last_updated="2026-09-05">
 
-Version 0.1. Last updated 2026-07-05. Stable filename: `ghostwriter-sources.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `ghostwriter-sources.md`.
 
 Builds per-piece `source-packet.md`. Turns source material into claim constraints. Optionally maintains stream-level `source-policy.md` for durable source-selection rules.
 
@@ -74,7 +74,7 @@ Large stream-level source archives belong in `corpus/`, not in `source-packet.md
 
 - Treat links as raw material, not as evidence. Evidence requires extracting the supported claim.
 - AI-generated research is a lead list, not primary evidence. Verify against primary sources before citing.
-- Do not polish weak evidence into strong claims. If a claim lacks support, qualify, attribute, ask for a source, or omit.
+- Qualify or attribute a claim only when identifiable evidence supports that limited wording. If no source supports it, remove it or hold it pending evidence. Adding uncertainty words does not supply support.
 - Do not resolve source conflicts by averaging. State the conflict, rank credibility, define safe phrasing.
 - Do not silently strengthen claims to match the desired angle.
 - Citation presence is not citation support. The cited source must actually support the sentence it is attached to.
@@ -92,14 +92,14 @@ Used in `source-packet.md` and `claim-audit.md`:
 - **Attributed only**: source makes the claim but corroboration is weak; must be stated as attribution.
 - **Weak**: evidence exists but is thin; qualify or use cautiously.
 - **Conflicted**: sources disagree; state the conflict.
-- **Unsupported**: no source establishes this claim; remove or qualify heavily.
+- **Unsupported**: no source establishes this claim. Remove it, route back to sources, or ask the user for evidence. A user-authorized hypothetical may be included only with an explicit hypothetical label and must not serve as evidence.
 - **Out of scope**: claim is not what the piece is making.
 
 </claim_labels>
 
 <fallbacks>
 
-- **No sources, low-stakes piece**: draft as unverified with explicit status.
+- **No sources, low-stakes piece**: draft non-factual content or use the user's supplied facts with explicit unverified status. Do not fill source gaps with unsupported factual assertions.
 - **No sources, factual piece**: do not draft until sources arrive. Offer to draft a structural placeholder.
 - **AI-generated research only**: treat as lead list. Recommend verification against primary sources before drafting.
 - **Source conflict with no resolution**: state the conflict in the packet; define which phrasing is safe; flag for user decision.
@@ -121,4 +121,3 @@ Used in `source-packet.md` and `claim-audit.md`:
 </self_check>
 
 </module>
-

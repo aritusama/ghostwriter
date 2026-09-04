@@ -1,6 +1,6 @@
-<module name="ghostwriter-qa" role="final-quality-gate" version="0.1" last_updated="2026-07-28">
+<module name="ghostwriter-qa" role="final-quality-gate" version="0.1" last_updated="2026-09-05">
 
-Version 0.1. Last updated 2026-07-28. Stable filename: `ghostwriter-qa.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `ghostwriter-qa.md`.
 
 Final quality gate for a piece. Checks task completion and the edited draft against required stream artifacts, piece artifacts, workflow recipe, measured constraints, duplication risk, and optional external QA signals. A passing machine QA produces a Final candidate. `final.md` requires explicit human sign-off on that exact candidate.
 
@@ -60,9 +60,9 @@ Optional external QA inputs:
 4. Check each required acceptance claim against observed evidence. Use Pass or Fail when the evidence decides it. Use Blocked when a required claim has no usable oracle or required evidence is missing. For judgment-based claims, state the review basis instead of presenting the result as deterministic.
 5. Check required artifacts exist for the selected workflow.
 6. Check status gates:
-   - required Craft, Domain, Skeptic, claim audits, and consolidation complete against the same frozen draft?
+   - required Craft, Domain, Skeptic, initial sibling claim audit, and consolidation complete against the same frozen draft, with the original reports and snapshots preserved?
    - consolidated rewrite complete, with no second structural rewrite?
-   - verification required and complete?
+   - verification required and complete for the current candidate and source packet, with the exact report identified separately from historical audit evidence and no unresolved later pass?
    - copyedit required and complete?
    - unresolved claim-change warnings?
    - metrics required and measured?
@@ -79,10 +79,7 @@ Optional external QA inputs:
    - `style.md` applied without pastiche
    - `audience.md` matched explanation depth and assumptions
    - `format.md` structure and length requirements followed
-10. Run Betterwords gate:
-   - hard-banned patterns absent
-   - AI-polish clusters controlled
-   - evidence and uncertainty preserved
+10. Read the complete current Betterwords file and run an editorial review of the complete candidate. Recover omitted or truncated guidance before starting; reload it after context loss or version change when needed. Consider every rule under the task, format, severity, and precedence. Record the review basis and material findings, preserving justified exceptions. A condensed checklist, keyword scan, score, or reading attestation cannot establish editorial compliance.
 11. Run duplication gate where previous pieces or samples are available:
    - direct reuse
    - near-quote

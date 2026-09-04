@@ -1,6 +1,6 @@
-<module name="ghostwriter-verify" role="technical-editor claim-auditor" version="0.1" last_updated="2026-07-17">
+<module name="ghostwriter-verify" role="technical-editor claim-auditor" version="0.1" last_updated="2026-09-05">
 
-Version 0.1. Last updated 2026-07-17. Stable filename: `ghostwriter-verify.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `ghostwriter-verify.md`.
 
 Claim-level verification of a draft against `source-packet.md`. Audits material claims, identifies unsupported or overstated content, checks citation support, and produces `claim-audit.md` plus required repairs.
 
@@ -59,9 +59,9 @@ If no `source-packet.md` exists, run a light unsupported-claim scan only. Do not
 8. Determine required action per claim: keep / revise / attribute / qualify / remove / route back to sources / ask user.
 9. Verify citation accuracy where citations exist: does the cited source actually support the attached sentence?
 10. Preserve source uncertainty in the audit. If the source qualifies a claim, the draft must qualify it too.
-11. If running Re-verification, compare the rewritten or copyedited draft against the last verified draft, `claim-audit.md`, and `revision-brief.md` when present; verify only changed claims unless the change scope is unclear.
+11. If running Re-verification, identify the exact preceding audit and its frozen draft and source packet. Compare those snapshots with the current draft and packet, using `revision-brief.md` when present. Recheck changed claims and claims affected by changed evidence; run full verification when the change scope or prior evidence is unclear. Do not inherit a verdict merely because the draft wording is unchanged.
 12. When previous pieces are part of a series reference, flag direct reuse, near-quotes, and recycled distinctive phrasing unless the plan explicitly permits them.
-13. Produce `claim-audit.md` using `claim-audit-template` or the required output structure, saved in the current piece folder for stream work.
+13. Save the pass under the append-only verification history contract below, using `claim-audit-template`. Preserve the inspected draft and source packet before recording the verdict.
 14. Set final verification status.
 
 </process>
@@ -73,7 +73,7 @@ If no `source-packet.md` exists, run a light unsupported-claim scan only. Do not
 - **Attributed only**: source makes the claim but corroboration is weak. Must be attributed, not stated as fact.
 - **Weak**: evidence exists but is thin, indirect, old, low-authority, or incomplete. Qualify or strengthen.
 - **Conflicted**: sources disagree. State the conflict; pick safe phrasing.
-- **Unsupported**: no source establishes this claim. Remove, route back to sources, or ask user.
+- **Unsupported**: no source establishes this claim. Remove, route back to sources, or ask the user for evidence. Qualification alone cannot repair it. A user-authorized, clearly labeled hypothetical is illustrative and cannot count as evidence.
 - **Incorrect**: source contradicts the draft. Fix.
 - **Common knowledge**: claim is widely known and does not need source support. High bar; do not use for exact numbers, dates, quotes, rankings, recent claims, or contested claims.
 - **Out of scope**: claim is outside what the piece needs to say; flag for editorial decision.
@@ -83,7 +83,7 @@ If no `source-packet.md` exists, run a light unsupported-claim scan only. Do not
 <verification_status>
 
 - **Verified**: all material claims are supported, and the source base is strong enough for the artifact's risk level.
-- **Verified with qualifications**: claims are mostly supported, but some require attribution, qualification, caveats, or source-base warnings.
+- **Verified with qualifications**: every material claim has identifiable support at the stated scope, with required attribution, uncertainty, caveats, or source-base warnings visible. No unsupported or incorrect material claim remains.
 - **Not verified**: significant unsupported, incorrect, overstated, or weakly sourced claims remain.
 - **Blocked pending sources**: missing source packet content prevents verification; route back to `ghostwriter-sources`.
 - **Re-verification required**: copyedit or revision changed material claims enough that prior verification no longer fully applies.
@@ -92,7 +92,7 @@ If no `source-packet.md` exists, run a light unsupported-claim scan only. Do not
 
 <output>
 
-Primary: `claim-audit.md` using `claim-audit-template` or the equivalent structure. For stream work, save it in the current piece folder.
+Primary: the next immutable claim audit using `claim-audit-template`. The first pass is `claim-audit.md`; later passes are `claim-audit-002.md`, `claim-audit-003.md`, and so on. For stream work, save them in the current piece folder.
 
 Required-fixes list: actionable repairs before publication.
 
@@ -111,6 +111,19 @@ If running Re-verification after a consolidated rewrite or copyedit, output one 
 - `Re-verification blocked pending sources`
 
 </output>
+
+<verification_history>
+
+- Allocate the next unused pass number. Preserve `claim-audit.md` as the first audit; never overwrite any earlier report or reuse its pass number, including after a failed or blocked pass.
+- If a piece already has verification history, record the exact filename of this workflow's initial sibling audit in `revision-brief.md`; it may have a later pass number. Every reference to the initial audit follows that recorded path.
+- For pass 001, preserve the exact inspected draft as `verification/001/draft.md` and the exact source packet as `verification/001/source-packet.md`. Use the corresponding numbered folder for later passes. Create these snapshots before an audit starts and keep them unchanged. If a source packet is absent in Light mode, record its absence explicitly.
+- Each report records its pass ID, report path, purpose, frozen draft path/version and SHA-256, frozen source-packet path/version and SHA-256, and preceding audit path or `None`. Hash the exact saved bytes without normalizing text. If hashing is unavailable, retain the snapshots and record that limitation; never invent a digest.
+- The initial sibling claim audit must use the same frozen draft identity as Craft, Domain, and Skeptic. Consolidation and the historical editorial-audit gate continue to cite that initial report after rewriting.
+- Re-verification writes a new report against new snapshots. A changed source packet can invalidate a prior verdict even when the draft is unchanged. Cite the preceding pass and state which claims were rechecked or carried forward with their evidence.
+- A verdict covers only the inspected snapshot. Repairs produce a different candidate and require verification of that candidate before a verified status can transfer to it.
+- QA records the initial sibling audit separately from the audit supporting the current candidate. An unchanged verified candidate may retain its prior audit. Purely mechanical copyedits require a recorded comparison showing no material change; otherwise re-verify. The most recent successful report cannot hide a later failed, blocked, or stale pass.
+
+</verification_history>
 
 <relationship_to_copyedit>
 
@@ -172,11 +185,10 @@ A draft can have perfect alignment with a weak source packet, or imperfect align
 8. Both confidence axes stated?
 9. If this followed copyedit, were claim-level changes isolated and rechecked?
 10. Verification status honest and not inflated?
-11. For stream work, saved `claim-audit.md` and any `revised-draft.md` in the piece folder?
+11. Saved this pass under its own audit filename with immutable draft/source snapshots, identities, and a preceding-pass reference?
 12. If previous pieces were loaded, direct or near-direct reuse was checked?
 13. In Audit-only mode, was the frozen draft identity recorded and repair deferred to consolidation?
 
 </self_check>
 
 </module>
-

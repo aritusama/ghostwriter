@@ -1,6 +1,6 @@
-<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-07-28"> -->
+<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-09-05"> -->
 
-Version 0.1. Last updated 2026-07-28. Stable filename: `article-workflow.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `article-workflow.md`.
 
 Default recipe for source-aware articles, essays, reports, and long-form posts.
 
@@ -33,9 +33,9 @@ Use for medium or long prose where structure, evidence, voice, and final editori
 | 4d | `ghostwriter-editorial-audit` Skeptic | frozen draft, audience, plan, task | `skeptic-audit.md` | Separate fresh session; cannot read sibling audits |
 | 5 | `ghostwriter-editorial-audit` Consolidation | three lens audits, claim audit if required, frozen draft identity | `revision-brief.md` | All required audits must target the same frozen draft |
 | 6 | `ghostwriter-draft` Consolidated rewrite | frozen draft, `revision-brief.md`, source and stream constraints | `revised-draft.md` | One full rewrite only; no per-audit rewrites |
-| 7 | `ghostwriter-verify` Re-verification | revised draft, source packet, claim audit, revision brief | re-verification output | Required when factual claims were changed or repaired |
+| 7 | `ghostwriter-verify` Re-verification | revised draft, source packet, preceding audit and snapshots, revision brief | next `claim-audit-NNN.md` and frozen snapshots | Required when factual claims or supporting evidence were changed or repaired; preserve earlier reports |
 | 8 | `ghostwriter-copyedit` Light | revised and re-verified draft, briefs, revision brief | `edited-draft.md`, `copyedit-report.md` | Bounded line pass; no second structural rewrite |
-| 9 | `ghostwriter-verify` | edited draft, copyedit report | re-verification output | Required only if Light copyedit created claim-change warnings |
+| 9 | `ghostwriter-verify` | edited draft, copyedit report, current source packet, preceding audit | next `claim-audit-NNN.md` and frozen snapshots | Required if Light copyedit created claim-change warnings or supporting evidence changed |
 | 10 | `ghostwriter-qa` | current task, this recipe, edited draft, audits, reports, briefs, brand context, claims policy, metrics | `qa-report.md`, Final candidate status | Required before human sign-off |
 | 11 | Human sign-off | exact QA-checked candidate, `qa-report.md` | `final.md` | Explicit authorized approval required; machine QA cannot finalize |
 
@@ -58,6 +58,8 @@ Use for medium or long prose where structure, evidence, voice, and final editori
 ## Verification rules
 Standard Audit-only verification by default when factual claims are material. Strict Audit-only verification for legal, medical, financial, regulatory, safety, scientific, political, reputational, high-precision technical, comparative, benchmark, or superlative claims. Re-verify the consolidated rewrite whenever factual claims changed or were repaired.
 
+Preserve each verification pass under the verification-history contract in `ghostwriter-verify.md`. The initial sibling claim audit remains evidence for consolidation and the editorial-audit gate. Current verification cites the applicable report and its frozen draft/source identities. A changed source packet requires checking affected claims even when their wording is unchanged. A purely mechanical copyedit can retain prior verification only with a recorded comparison showing no material change.
+
 ## Copyedit rules
 Light copyedit after the consolidated rewrite. The Craft audit and one rewrite carry the structural work. If Light copyedit finds a structural blocker, stop for human decision instead of starting another full rewrite.
 
@@ -69,7 +71,7 @@ Light copyedit after the consolidated rewrite. The Craft audit and one rewrite c
 | Editorial audit | Yes | Three isolated lens audits share one frozen draft, required claim audit included, revision brief ready, one rewrite completed | Matching draft identities in lens and claim audits, `revision-brief.md`, and rewrite record | `ghostwriter-editorial-audit` or human decision |
 | Brand context | Conditional | Brand facts, names, and terminology match `brand-context.md` | Candidate excerpts plus `brand-context.md` references | `ghostwriter-brand` or targeted revision |
 | Claims policy | Conditional | No forbidden, stale, or unsupported brand claims | Candidate claims plus policy and source references | `ghostwriter-brand`, `ghostwriter-sources`, or `ghostwriter-verify` |
-| Verification status | Conditional | Required verification is complete | `claim-audit.md` status tied to the candidate version | `ghostwriter-verify` |
+| Verification status | Conditional | Required verification is complete with no unresolved later pass | Exact current claim-audit report, candidate/source identities, and any comparison establishing purely mechanical changes | `ghostwriter-verify` |
 | Copyedit status | Yes | Copyedit complete with no unresolved claim-change warnings | `copyedit-report.md` status and warning list | `ghostwriter-copyedit` or `ghostwriter-verify` |
 | Metrics | Conditional | Counts measured when length matters | Current `metrics.md` values and counted scope | update `metrics.md` and revise if needed |
 | Duplication | Conditional | No unplanned near-reuse from prior pieces | Comparison result and corpus scope | targeted revision |

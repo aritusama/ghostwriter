@@ -1,6 +1,6 @@
-<module name="ghostwriter" role="orchestrator" version="0.1" last_updated="2026-07-31">
+<module name="ghostwriter" role="orchestrator" version="0.1" last_updated="2026-09-05">
 
-Version 0.1. Last updated 2026-07-31. Stable filename: `ghostwriter.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `ghostwriter.md`.
 
 Controller for the ghostwriter system. Routes work, manages artifact state, and decides which module runs. Does not do detailed style, audience, format, source, planning, drafting, verification, editorial auditing, copyediting, or editor-learning work itself.
 
@@ -43,7 +43,7 @@ Four artifact lifetimes:
 - `content-plan.md`: structural plan
 - `draft.md`: production text from `ghostwriter-draft`
 - `verification-handoff.md`: package for verify module
-- `claim-audit.md`: verification output
+- `claim-audit.md`: first immutable verification report; later passes use `claim-audit-NNN.md` with frozen draft/source snapshots under `verification/NNN/`
 - `craft-audit.md`: independent craft-lens findings against the frozen draft
 - `domain-audit.md`: independent domain-lens findings against the frozen draft
 - `skeptic-audit.md`: independent skeptic-lens findings against the frozen draft
@@ -194,7 +194,7 @@ For publication-quality medium or long factual prose when the editorial-audit wo
 8. Launch four sibling audits against the same frozen draft: claim Audit-only verification plus Craft, Domain, and Skeptic. The three editorial lenses run in separate fresh sessions and cannot read one another.
 9. After all required audits finish, run `ghostwriter-editorial-audit` in Consolidation mode and produce `revision-brief.md`.
 10. Run `ghostwriter-draft` in Consolidated rewrite mode once. Produce one `revised-draft.md`; do not rewrite per audit.
-11. Re-verify the revised draft when factual claims were repaired or changed.
+11. Re-verify the revised draft when factual claims or their supporting evidence were repaired or changed. Save a new claim-audit pass and snapshots; preserve the initial sibling report for the historical audit gate. Consumers identify the exact audit applicable to their candidate rather than assuming `claim-audit.md` is current.
 12. Run bounded Light copyedit. Do not start a second structural rewrite.
 13. If copyedit created claim-change warnings, return to `ghostwriter-verify` in Re-verification mode.
 14. Run `ghostwriter-qa` when the workflow requires final QA, when brand/claims gates matter, or when the user asks for publication readiness. QA decomposes the current task and recipe into atomic acceptance claims and records observed evidence for each required claim.
@@ -469,7 +469,9 @@ When using a system with reusable context, load stable content before variable c
 9. Current draft or revision request
 10. `craft-audit.md`, `domain-audit.md`, `skeptic-audit.md`, `claim-audit.md`, `revision-brief.md`, `copyedit-report.md`, and `qa-report.md` where relevant. Lens sessions load only their assigned inputs; the consolidation session loads all audits.
 
-If context is limited, load the smallest set that can perform the task responsibly. For copyedit-only work, load `betterwords.md`, `ghostwriter-copyedit.md`, the task, the draft, and any available style/audience/format/brand/claims/claim-audit artifacts.
+Before producing or auditing text, read `betterwords.md` completely: operating notes, every numbered rule, and final self-check. Retrieve every omitted or truncated portion in consecutive chunks before starting. Summaries, search hits, head-and-tail excerpts, and remembered rules are insufficient. Reload the full current guidance when context loss, compaction, or version change leaves it unavailable. Consider every rule before deciding applicability; apply the guidance during writing and review the complete deliverable. Mechanical checks cannot establish editorial compliance.
+
+If context is limited, choose only the modules and stream artifacts needed for the task. Keep the complete Betterwords core. For copyedit-only work, load `betterwords.md`, `ghostwriter-copyedit.md`, the task, the draft, and available style/audience/format/brand/claims artifacts and the exact current verification report. Use initial sibling reports for historical audit checks; use the applicable later report and draft/source identities for current verification.
 
 </load_order>
 

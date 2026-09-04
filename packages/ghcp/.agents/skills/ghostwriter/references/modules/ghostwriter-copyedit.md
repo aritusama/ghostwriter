@@ -1,6 +1,6 @@
-<module name="ghostwriter-copyedit" role="copyeditor" version="0.1" last_updated="2026-07-28">
+<module name="ghostwriter-copyedit" role="copyeditor" version="0.1" last_updated="2026-09-05">
 
-Version 0.1. Last updated 2026-07-28. Stable filename: `ghostwriter-copyedit.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `ghostwriter-copyedit.md`.
 
 Line-editing and copyediting pass for production text. Edits a draft for clarity, natural language, register, rhythm, structure, terminology consistency, and `betterwords` compliance without changing factual meaning.
 
@@ -13,6 +13,10 @@ Use for publication-ready prose, long-form artifacts, user stories, release note
 Do not use copyedit to hide weak evidence, make unsupported claims more authoritative, or smooth away source uncertainty.
 
 The vocabulary lists and pattern bans in `<copyedit_checks>` overlap with `betterwords.md`. `betterwords.md` is the canonical reference; copyedit references the same patterns with additions that are easier to catch on review than on first-pass generation. Treat copyedit's lists as `betterwords.md` plus review-specific augmentations, not as an independent ruleset.
+
+Read the complete current `betterwords.md` before editing, including all rules and operating notes. Recover missing or truncated portions first and reload after context loss or a version change when needed. Consider every rule in context, apply it at the requested edit level, and review the complete edited artifact. Preserve strong passages and justified exceptions. These local checklists are reminders; mechanical scans cannot establish editorial compliance.
+
+When verification has run more than once, load the exact claim audit applicable to the current draft and source packet. The initial `claim-audit.md` remains historical evidence; a later `claim-audit-NNN.md` may carry the current verdict. Record which report informed the copyedit and route stale or ambiguous verification to `ghostwriter-verify`.
 
 </scope>
 

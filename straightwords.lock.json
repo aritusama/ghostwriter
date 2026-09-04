@@ -1,11 +1,17 @@
 {
   "name": "straightwords",
   "source": "https://github.com/aritusama/straightwords",
+  "snapshot_kind": "release",
   "tag": "v0.1.0",
-  "version": "0.1.0",
   "commit": "619e305f18b46b8566b94023acd7108626e3fc79",
+  "version": "0.1.0",
   "sha256": "1b6d4fcfb85cb861f8ae74b3dd07c4e0c019382a28479a7675810f18401be446",
   "source_file": "straightwords.md",
-  "synced_at": "2026-05-20",
-  "policy": "The standalone straightwords repository is the source of truth. Ghostwriter vendors a pinned snapshot and must not edit bundled Straightwords copies directly."
+  "files": {
+    "straightwords.md": "1b6d4fcfb85cb861f8ae74b3dd07c4e0c019382a28479a7675810f18401be446",
+    "skills/straightwords/SKILL.md": "dbf6135bf53aed48ad766e36a84dcfee5111618ed4b16c734a523799cf623103"
+  },
+  "hash_format": "UTF-8 without BOM, LF line endings",
+  "synced_at": "2026-09-05",
+  "policy": "Standalone repository is authoritative. Release pins use exact tags; unpublished snapshots record a base commit and content hashes. Never edit bundled copies directly."
 }

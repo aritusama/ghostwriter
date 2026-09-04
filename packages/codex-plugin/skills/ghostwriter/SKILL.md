@@ -17,6 +17,8 @@ Load the stable base files first:
 - `../../references/core/straightwords.md`
 - `../../references/orchestrator/ghostwriter.md`
 
+Read the complete current Betterwords core before producing or auditing text, including operating notes, all numbered rules, and final self-check. Recover omitted or truncated portions in consecutive chunks first; summaries, head-and-tail excerpts, search hits, and remembered rules are insufficient. Reload after context loss or version changes when needed. Consider every rule under the task, format, and precedence, apply it while writing, and review the complete deliverable. Mechanical checks cannot establish editorial compliance.
+
 Then load only the module files needed for the active task:
 
 - Style onboarding: `../../references/modules/ghostwriter-style.md`

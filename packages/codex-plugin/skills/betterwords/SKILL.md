@@ -1,28 +1,31 @@
 ---
 name: betterwords
-description: Lightweight writing-quality rules for durable or external text artifacts. Use for drafting, rewriting, line-editing, or auditing production text when the user does not need the full ghostwriter workflow.
+description: Apply source-respecting writing and editing rules to durable text artifacts. Use for drafting, rewriting, copyediting, line editing, or auditing articles, reports, reviews, documentation, release notes, specifications, scripts, slide text, and infographic text. Do not use for ordinary conversational replies unless explicitly requested.
 ---
 
 # betterwords
 
-Use this skill for production text: articles, reports, reviews, technical explainers, opinion pieces, user stories, release notes, specs, internal docs, newsletters, scripts, slide text, infographic text, and similar durable writing.
+Before working on the artifact, read [betterwords](./references/betterwords.md) completely, including its operating notes, all numbered rules, and final self-check. Recover any truncated or omitted portions in consecutive chunks before drafting, editing, translating, or auditing. Selected sections, head-and-tail excerpts, summaries, and remembered rules are insufficient. Reload the complete current file if it is no longer available after context loss, compaction, or a version change.
 
-Do not use it for ordinary chat unless the user explicitly asks. Do not use it to mimic a private person, hide weak evidence, invent sources, or bypass required authorship disclosure.
+Consider every rule, then apply it according to its severity, precedence, and the artifact's intent and format. Use the guidance while composing and review the complete deliverable against it afterward. Preserve justified exceptions and strong passages. Apply the rules inside production text; ordinary conversation around the task keeps its own register.
 
-## Required context
+Deliver the requested writing or editorial findings. Do not replace editorial work with test code, lint output, a compliance score, or a checklist. Mechanical checks and read-coverage records cannot establish understanding or editorial compliance; the actual text requires contextual judgment.
 
-Load `../../references/core/betterwords.md` before drafting, rewriting, or auditing the text.
+## Draft or rewrite
 
-## Workflow
+The optional [editorial examples](./references/editorial-examples.md) illustrate contextual decisions and preservation of strong prose. They add no rules and do not replace the complete rule file.
 
-1. Identify the artifact type and whether the user wants drafting, revision, copyedit, or audit.
-2. Before editing, notice the artifact's distinctive vocabulary, cadence, bluntness, humor, uncertainty, digressions, and level of polish. Treat strong passages as protected.
-3. Apply `betterwords.md` inside the production text only.
-4. Make the minimum effective edit. Do not silently turn a copyedit into a rewrite or make every paragraph equally tidy.
-5. Preserve user-supplied facts, uncertainty, attribution, and supported voice signals. If sources are missing, do not strengthen claims.
-6. Keep format requirements above prose preferences when they conflict.
-7. Separate production text from commentary for medium or long outputs.
-8. If factual verification is needed but sources are absent, label the result as unverified instead of pretending it is checked.
+- Return the production text first.
+- Preserve supplied facts, attribution, uncertainty, scope, and required format.
+- Notice the artifact's distinctive vocabulary, cadence, bluntness, humor, uncertainty, digressions, and level of polish. Preserve supported voice signals and leave strong passages alone.
+- Add only short notes about material assumptions or unresolved source problems.
+
+## Copyedit or line edit
+
+- Edit at the level requested. Do not silently turn a copyedit into a rewrite.
+- Make the minimum effective edit. Leave strong sentences untouched and do not make every paragraph equally tidy.
+- Return the edited artifact first.
+- Mention only consequential changes, ambiguity, or unresolved source problems.
 
 ## Audit
 
@@ -30,9 +33,9 @@ Load `../../references/core/betterwords.md` before drafting, rewriting, or audit
 - Report findings in severity order.
 - For each finding, include the exact excerpt, rule number, explanation, and a concise proposed correction.
 - For a grouped rule, name the specific pattern after the rule number.
-- Distinguish confirmed violations from judgment calls.
 - Explain findings as writing-quality problems. Do not infer human or model authorship from them.
+- Distinguish confirmed violations from judgment calls.
 
-## Output
+## Verification boundary
 
-Give the revised or drafted artifact first when that is the user's main request. For an audit, give the findings without a rewritten artifact unless the user asked for one. Keep commentary short and only mention material assumptions, unresolved source issues, or choices that affect use.
+When verification and rewriting are both requested, verify claims against the sources and test the argument before polishing the prose. Do not describe an output as fact-checked unless the task included source verification. If verification was required but sources were unavailable, label the factual status as unverified.

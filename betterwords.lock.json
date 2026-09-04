@@ -1,11 +1,18 @@
 {
   "name": "betterwords",
   "source": "https://github.com/aritusama/betterwords",
-  "tag": "v2.1.3-1-g6c3b1e3",
-  "version": "2.1.4",
-  "commit": "6c3b1e3d287175e761644c933f14742b1b0d8eb9",
-  "sha256": "dd7de1f15db520bc1b0e408ee07022094e2ff2b314353d8948e868968ca72164",
+  "snapshot_kind": "release",
+  "tag": "v2.1.6",
+  "commit": "377f7bec17b088f39e75a7256d74c29585092342",
+  "version": "2.1.6",
+  "sha256": "8847995c07d4941a509fe3837d9564328266e8372f18c0b1ba158e2469a56bfe",
   "source_file": "betterwords.md",
-  "synced_at": "2026-08-11",
-  "policy": "The standalone betterwords repository is the source of truth. Ghostwriter vendors a pinned snapshot and must not edit bundled Betterwords copies directly."
+  "files": {
+    "betterwords.md": "8847995c07d4941a509fe3837d9564328266e8372f18c0b1ba158e2469a56bfe",
+    "skills/betterwords/SKILL.md": "a97727e8662ca30c23436e3ae92988b3c1c66206ce0b67a70fa2a260927199a2",
+    "skills/betterwords/references/editorial-examples.md": "52176f2e68661b19ecab5bf8ec0b078a07461fd09b2109c3a3cd176016377919"
+  },
+  "hash_format": "UTF-8 without BOM, LF line endings",
+  "synced_at": "2026-09-05",
+  "policy": "Standalone repository is authoritative. Release pins use exact tags; unpublished snapshots record a base commit and content hashes. Never edit bundled copies directly."
 }

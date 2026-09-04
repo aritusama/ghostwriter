@@ -1,6 +1,6 @@
-<!-- <artifact type="revision-brief" state="piece" version="0.1" last_updated="2026-07-17"> -->
+<!-- <artifact type="revision-brief" state="piece" version="0.1" last_updated="2026-09-05"> -->
 
-Version 0.1. Last updated 2026-07-17. Stable filename: `revision-brief-template.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `revision-brief-template.md`.
 
 Consolidates the three independent editorial lens audits and the claim audit, when required, into one instruction packet for one full rewrite.
 
@@ -36,9 +36,11 @@ Piece artifact. This brief governs one rewrite only. Do not promote its choices 
 | Craft | `craft-audit.md` | Yes / No | Findings ready / No material findings / Blocked |
 | Domain | `domain-audit.md` | Yes / No | Findings ready / No material findings / Blocked |
 | Skeptic | `skeptic-audit.md` | Yes / No | Findings ready / No material findings / Blocked |
-| Claims | `claim-audit.md` / Not required | Yes / No / N/A | [verification status] |
+| Claims | [exact initial sibling report path, usually `claim-audit.md`] / Not required | Yes / No / N/A | [verification status] |
 
 <!-- </audit_manifest> -->
+
+Retain the initial audit and its frozen draft/source snapshots. Later re-verification reports use new filenames and cannot replace this brief's historical evidence.
 
 <!-- <required_changes required="true"> -->
 ## Required changes
@@ -93,4 +95,3 @@ Ready for one rewrite / Needs human decision / Blocked.
 <!-- </status> -->
 
 <!-- </artifact> -->
-

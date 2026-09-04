@@ -1,6 +1,6 @@
 # ghostwriter
 
-Version 0.1. Last updated 2026-07-31. Stable filename: `README.md`.
+Version 0.3.0. Last updated 2026-09-05. Stable filename: `README.md`.
 
 A modular instruction system for producing humanized, audience-fit, source-aware long-form text with LLMs.
 
@@ -77,53 +77,54 @@ This is a simplified workflow map. Some artifacts are conditional: `content-plan
 
 ## Core rule sources of truth
 
-The standalone [aritusama/betterwords](https://github.com/aritusama/betterwords) repository is the source of truth for `betterwords.md`.
+The standalone Betterwords, Straightwords, and Technicalwords repositories own their rules and native skills. Edit upstream first. Ghostwriter vendors self-contained snapshots and records their versions, source identities, and normalized file hashes in the three lock files.
 
-Ghostwriter vendors a pinned snapshot so releases are self-contained. Do not edit Ghostwriter's bundled Betterwords copies directly. Update Betterwords in the standalone repository first, tag that release, then sync the pinned snapshot into Ghostwriter.
+Python 3.10 or newer and Git are required for vendor imports. The PowerShell scripts call the shared standard-library implementation in `scripts/vendor.py`. Imports default to sibling checkouts named `betterwords`, `straightwords`, and `technicalwords`; use `-UpstreamPath` to select another checkout.
 
-The current pin is recorded in `betterwords.lock.json`. To check that all bundled copies match the standalone checkout:
+Check the bundled pins without reading any upstream checkout:
 
 ```powershell
 .\scripts\sync-betterwords.ps1 -Check
-```
-
-To sync from the local standalone checkout at `betterwords-release/` and rebuild the GHCP zip into ignored `dist/`:
-
-```powershell
-.\scripts\sync-betterwords.ps1 -SyncCodexCache -RebuildGhcpZip
-```
-
-The private standalone `aritusama/straightwords` repository is the source of truth for `straightwords.md`.
-
-Ghostwriter vendors a pinned snapshot so releases are self-contained. Do not edit Ghostwriter's bundled Straightwords copies directly. Update Straightwords in the standalone repository first, tag that release, then sync the pinned snapshot into Ghostwriter.
-
-The current pin is recorded in `straightwords.lock.json`. To check that all bundled copies match the standalone checkout:
-
-```powershell
 .\scripts\sync-straightwords.ps1 -Check
-```
-
-To sync from the local standalone checkout at `straightwords-release/` and rebuild the GHCP zip into ignored `dist/`:
-
-```powershell
-.\scripts\sync-straightwords.ps1 -SyncCodexCache -RebuildGhcpZip
-```
-
-The standalone [aritusama/technicalwords](https://github.com/aritusama/technicalwords) repository is the source of truth for `technicalwords.md` and the standalone Technicalwords skill.
-
-Ghostwriter vendors a pinned snapshot so releases are self-contained. Do not edit Ghostwriter's bundled Technicalwords copies directly. Update Technicalwords in the standalone repository first, tag that release, then sync the pinned snapshot into Ghostwriter.
-
-The current pin is recorded in `technicalwords.lock.json`. To check that all bundled copies match the sibling standalone checkout:
-
-```powershell
 .\scripts\sync-technicalwords.ps1 -Check
 ```
 
-To sync the snapshot, active Codex cache, and GHCP zip:
+Inspect an upstream checkout separately with `-CheckUpstream`. This verifies the recorded source identity and content and reports locally available release tags. It does not fetch, update, or fail merely because a newer release exists.
+
+Normal imports require a clean checkout and an exact `vX.Y.Z` tag matching the rule-file version. The tag must resolve to the imported commit. Use `-Tag` to select an existing release explicitly; an ancestor returned by `git describe` is insufficient.
 
 ```powershell
-.\scripts\sync-technicalwords.ps1 -SyncCodexCache -RebuildGhcpZip
+.\scripts\sync-technicalwords.ps1 -Tag v1.0.0
 ```
+
+For authorized work on an unpublished upstream change, use `-UseWorkingTree` explicitly. The lock then records an unpublished snapshot, its base commit, and every vendored file's content hash, with no release tag or released commit. Release validation rejects unpublished snapshots. Ghostwriter 0.3.0 bundles the released Betterwords v2.1.6 pin.
+
+```powershell
+.\scripts\sync-betterwords.ps1 -UseWorkingTree
+```
+
+Imports update repository packages. `-SyncCodexCache` additionally updates the matching installed vendor files and fails if that cache is unavailable; `-CodexCachePath` can select its directory explicitly. `-RebuildGhcpZip` rebuilds the ignored archive in `dist/`. These mutations cannot be combined with read-only check modes.
+
+Text identity uses UTF-8 without BOM and LF line endings, so equivalent Windows and Linux checkouts have the same hashes. `.gitattributes` fixes text checkout endings. Content changes still invalidate the pin.
+
+## Package maintenance
+
+After editing Ghostwriter system files or importing vendor updates, refresh the mirrors and verify the complete package and archive:
+
+```powershell
+python -B scripts/validate.py --sync --rebuild-ghcp-zip
+python -B -m unittest discover -s scripts/tests -v
+```
+
+Without `--sync`, validation is read-only. It checks source/package parity, standalone vendor files, lock consistency, manifest paths, skill references, and required evidence fields in the audit and QA templates. `--check-ghcp-zip` checks an existing archive. `--release` additionally requires released vendor pins. CI runs package checks and mutation tests on Windows and Linux and requires released pins for tagged builds.
+
+These checks establish package and template structure. They cannot establish that a model read every rule, applied the editorial guidance, verified real claims, or obtained human approval. Review actual outputs and evidence for those judgments. See the [changelog](CHANGELOG.md).
+
+## Verification history
+
+The first verification report is `claim-audit.md`. Later passes use new `claim-audit-NNN.md` filenames. Each pass preserves its inspected draft and source packet under `verification/NNN/` and records their identities and its preceding audit. Earlier reports and snapshots remain unchanged.
+
+Consolidation and the editorial-audit gate cite the initial sibling report. Current verification cites the exact report applicable to the current candidate and source packet. Material wording changes or changed evidence require re-verification; purely mechanical edits need a recorded comparison. A later unresolved pass cannot be hidden by an earlier successful verdict.
 
 ## Artifact lifetimes
 
@@ -330,7 +331,7 @@ System files use structured markdown with XML-style tags (`<scope>`, `<inputs>`,
 
 This is not machine-validated XML. It is a markdown convention that uses XML-shaped tags for human and LLM readability. For actual piece text, keep process tags outside the production body.
 
-`betterwords.md` uses severity tags inline: `[hard ban]`, `[default avoid]`, `[density warning]`, `[audit trigger]`. The same tags appear where relevant in `straightwords.md` and in some module guardrails.
+`betterwords.md` uses `[N]` for truth and sourcing rules, `[H]` for hard bans, `[D]` for density warnings, `[A]` for default avoids, and `[C]` for contextual audit triggers. Straightwords and some module guardrails use expanded labels.
 
 All system files use stable filenames (e.g., `ghostwriter.md`, not `ghostwriter-v0.1.md`). The version number and last-updated date sit inside the file. References between files use the stable filename.
 
@@ -348,7 +349,7 @@ When pasting into chat, same order, one message at a time. See `docs/integration
 
 ## Token budget
 
-Loading all modules plus an onboarded stream with active learnings runs around 15,000-25,000 words. Frontier LLMs handle this comfortably. For a pure one-off draft, rewrite, line edit, or pattern audit, load only Betterwords. Load `straightwords.md` + `ghostwriter.md` when the task needs conversational rules, source handling, stream state, modules, or gates.
+Select modules and stream artifacts for the active task. Read the Betterwords core completely before drafting, editing, or auditing, recover truncated portions before starting, and restore it after context loss when needed. Consider every rule under the task and format, apply it while writing, then review the whole deliverable. For a pure one-off draft, rewrite, line edit, or pattern audit, Betterwords alone may be enough; Ghostwriter adds source handling, stream state, modules, and gates when needed.
 
 ## Maintenance
 

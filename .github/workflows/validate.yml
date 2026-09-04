@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  push:
+    tags: ['v*']
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Validate package and build the GHCP archive
+        run: python -B scripts/validate.py --rebuild-ghcp-zip
+      - name: Exercise broken packages and vendor states
+        run: python -B -m unittest discover -s scripts/tests -v
+      - name: Check PowerShell entry point
+        shell: pwsh
+        run: ./scripts/sync-betterwords.ps1 -Check
+      - name: Require released vendor pins for a tagged release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: python -B scripts/validate.py --release

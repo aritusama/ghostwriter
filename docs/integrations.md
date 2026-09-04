@@ -42,11 +42,11 @@ The standalone `https://github.com/aritusama/betterwords` repository is the sour
 
 Before releasing Ghostwriter:
 
-1. Confirm the standalone `betterwords-release/` checkout is clean and on the intended tag.
-2. Run `.\scripts\sync-betterwords.ps1 -Check`.
-3. If updating the bundled copy, run `.\scripts\sync-betterwords.ps1 -SyncCodexCache -RebuildGhcpZip`; the zip is generated under ignored `dist/`.
+1. Confirm the sibling `betterwords/` checkout is clean and contains the intended release tag. Use `-UpstreamPath` for another checkout.
+2. Run `.\scripts\sync-betterwords.ps1 -Check` for the bundled pin and `-CheckUpstream` separately to verify its upstream identity.
+3. If updating the bundled copy, run `.\scripts\sync-betterwords.ps1 -Tag v2.1.6 -RebuildGhcpZip`, substituting the intended tag. The zip is generated under ignored `dist/`.
 4. Commit `betterwords.lock.json` with the synced Betterwords copies.
-5. In Ghostwriter release notes, state the bundled Betterwords tag, for example: "Bundles Betterwords v1.0.0."
+5. In Ghostwriter release notes, state the bundled Betterwords tag, for example: "Bundles Betterwords v2.1.6."
 
 Do not edit Ghostwriter's vendored Betterwords copies directly. If the rule belongs to Betterwords, change it upstream first.
 
@@ -56,9 +56,9 @@ The private standalone `https://github.com/aritusama/straightwords` repository i
 
 Before releasing Ghostwriter:
 
-1. Confirm the standalone `straightwords-release/` checkout is clean and on the intended tag.
-2. Run `.\scripts\sync-straightwords.ps1 -Check`.
-3. If updating the bundled copy, run `.\scripts\sync-straightwords.ps1 -SyncCodexCache -RebuildGhcpZip`; the zip is generated under ignored `dist/`.
+1. Confirm the sibling `straightwords/` checkout is clean and contains the intended release tag. Use `-UpstreamPath` for another checkout.
+2. Run `.\scripts\sync-straightwords.ps1 -Check` for the bundled pin and `-CheckUpstream` separately to verify its upstream identity.
+3. If updating the bundled copy, run `.\scripts\sync-straightwords.ps1 -Tag v0.1.0 -RebuildGhcpZip`, substituting the intended tag. The zip is generated under ignored `dist/`.
 4. Commit `straightwords.lock.json` with the synced Straightwords copies.
 5. In Ghostwriter release notes, state the bundled Straightwords tag, for example: "Bundles Straightwords v0.1.0."
 
@@ -70,13 +70,15 @@ The standalone `https://github.com/aritusama/technicalwords` repository is the s
 
 Before releasing Ghostwriter:
 
-1. Confirm the sibling `technicalwords/` checkout is clean and on the intended tag.
-2. Run `.\scripts\sync-technicalwords.ps1 -Check`.
-3. If updating the bundled copy, run `.\scripts\sync-technicalwords.ps1 -SyncCodexCache -RebuildGhcpZip`; the zip is generated under ignored `dist/`.
+1. Confirm the sibling `technicalwords/` checkout is clean and contains the intended release tag. Use `-UpstreamPath` for another checkout.
+2. Run `.\scripts\sync-technicalwords.ps1 -Check` for the bundled pin and `-CheckUpstream` separately to verify its upstream identity.
+3. If updating the bundled copy, run `.\scripts\sync-technicalwords.ps1 -Tag v1.0.0 -RebuildGhcpZip`, substituting the intended tag. The zip is generated under ignored `dist/`.
 4. Commit `technicalwords.lock.json` with the synced Technicalwords copies.
 5. In Ghostwriter release notes, state the bundled Technicalwords tag, for example: "Bundles Technicalwords v1.0.0."
 
 Do not edit Ghostwriter's vendored Technicalwords copies directly. If the rule belongs to Technicalwords, change it upstream first.
+
+After all imports, run `python -B scripts/validate.py --sync --release --rebuild-ghcp-zip` and `python -B -m unittest discover -s scripts/tests -v`. Release validation requires exact released pins and checks package structure. Model behavior still requires editorial review. Installed-cache updates are separate: add `-SyncCodexCache` to an import only when that update is requested.
 
 ## Format conventions
 
@@ -84,7 +86,7 @@ System files use structured markdown with XML-style tags (`<scope>`, `<inputs>`,
 
 This is not machine-validated XML. It is a markdown convention that uses XML-shaped tags for human and LLM readability. Keep process tags outside the production body of actual drafts and finals.
 
-`betterwords.md` uses severity tags inline: `[hard ban]`, `[default avoid]`, `[density warning]`, `[audit trigger]`. The same tags appear where relevant in `straightwords.md` and in some module guardrails.
+`betterwords.md` uses `[N]` for truth and sourcing rules, `[H]` for hard bans, `[D]` for density warnings, `[A]` for default avoids, and `[C]` for contextual audit triggers. Straightwords and some module guardrails use expanded labels.
 
 ## Core principle
 

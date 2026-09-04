@@ -1,6 +1,6 @@
-<module name="ghostwriter-draft" role="production-text-generator" version="0.1" last_updated="2026-07-17">
+<module name="ghostwriter-draft" role="production-text-generator" version="0.1" last_updated="2026-09-05">
 
-Version 0.1. Last updated 2026-07-17. Stable filename: `ghostwriter-draft.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `ghostwriter-draft.md`.
 
 Controlled production-text generation. Consumes prepared constraints (task, briefs, source packet, plan, learnings, `betterwords`) and produces a draft with clear status and verification handoff when needed.
 
@@ -10,7 +10,7 @@ Use when the system is ready to draft or revise a production artifact.
 
 Drafting is where prepared context becomes production text. Do not think from scratch when briefs, sources, or a plan exist. Do not invent missing context.
 
-For audit-heavy prose, the initial draft is frozen, audited independently through claim/Craft/Domain/Skeptic sessions, consolidated, and rewritten once before re-verification and Light copyedit. Simpler prose may route directly to `ghostwriter-verify` and `ghostwriter-copyedit`. The draft module aims for `betterwords.md` compliance during generation but does not have to catch every residual AI tell; copyedit handles bounded late-stage cleanup.
+For audit-heavy prose, the initial draft is frozen, audited independently through claim/Craft/Domain/Skeptic sessions, consolidated, and rewritten once before re-verification and Light copyedit. Simpler prose may route directly to `ghostwriter-verify` and `ghostwriter-copyedit`. Apply the full Betterwords guidance during generation and review the complete draft before handoff. Later editorial passes can catch omissions; they do not excuse skipping guidance during drafting.
 
 </scope>
 
@@ -39,6 +39,8 @@ Use available inputs in this order:
 19. User-provided draft or partial text (revision mode)
 
 If an expected artifact is missing, use the fallbacks below.
+
+Before drafting or rewriting, read the complete current `betterwords.md`, including operating notes, every numbered rule, and final self-check. Recover truncated or omitted portions in consecutive chunks before starting; reload the complete file after context loss or a version change when it is no longer available. Consider every rule before deciding applicability under the task, format, and precedence. The drafting packet's selected risks are reminders. Deliver and review actual prose; test code, keyword scans, counts, and self-attestations cannot establish editorial compliance.
 
 </inputs>
 

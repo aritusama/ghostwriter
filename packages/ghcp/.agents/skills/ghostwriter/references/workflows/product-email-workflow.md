@@ -1,6 +1,6 @@
-<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-07-28"> -->
+<!-- <artifact type="workflow-recipe" state="system-reference" version="0.1" last_updated="2026-09-05"> -->
 
-Version 0.1. Last updated 2026-07-28. Stable filename: `product-email-workflow.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `product-email-workflow.md`.
 
 Default recipe for product emails, launch emails, lifecycle emails, sales emails, and newsletter-style product updates.
 
@@ -35,6 +35,8 @@ Use for email copy where brand context, offer clarity, audience fit, compliance,
 ## Verification rules
 Light verification for simple evergreen product facts when `brand-context.md` and `claims-policy.md` are current. Standard verification for launches, availability, pricing, integrations, feature descriptions, benchmarks, customer outcomes, or competitor comparisons. Strict verification for regulated industries or legal/compliance-sensitive claims.
 
+Follow the append-only verification history in `ghostwriter-verify.md`: preserve the initial audit and draft/source snapshots, give each later pass a new `claim-audit-NNN.md` filename, and record the exact report supporting the current candidate. Repairs, material copyedits, or changed supporting evidence require re-verification before QA accepts a verified status.
+
 ## Copyedit rules
 Standard copyedit by default. Preserve CTA, offer terms, product names, disclaimers, and required legal wording.
 
@@ -50,7 +52,7 @@ Conditional. Use the three isolated lenses for long-form launch emails, complex 
 | Claims policy | Yes | Product and outcome claims are allowed and properly qualified | Candidate claims plus policy and source references | `ghostwriter-verify` or targeted revision |
 | Audience fit | Yes | Segment assumptions and CTA match `audience.md` or task | Candidate excerpts plus audience or task reference | targeted revision |
 | Format | Yes | Subject line, preview text, body, CTA, and footer/disclaimer requirements match `format.md` or task | Candidate fields plus format or task reference | targeted revision |
-| Verification status | Conditional | Required verification complete | `claim-audit.md` status tied to the candidate version | `ghostwriter-verify` |
+| Verification status | Conditional | Required verification complete with no unresolved later pass | Exact current claim-audit report and its candidate/source identities | `ghostwriter-verify` |
 | Copyedit status | Yes | Copyedit complete with no unresolved claim-change warnings | `copyedit-report.md` status and warning list | `ghostwriter-copyedit` or `ghostwriter-verify` |
 | Metrics | Conditional | Subject/preheader/body limits measured when specified | Current `metrics.md` values and counted scope | update `metrics.md` |
 

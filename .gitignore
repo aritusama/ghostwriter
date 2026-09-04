@@ -1,3 +1,4 @@
 betterwords-release/
 straightwords-release/
 dist/
+__pycache__/

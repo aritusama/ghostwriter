@@ -1,6 +1,6 @@
-<!-- <artifact type="qa-report" state="piece" version="0.1" last_updated="2026-07-28"> -->
+<!-- <artifact type="qa-report" state="piece" version="0.1" last_updated="2026-09-05"> -->
 
-Version 0.1. Last updated 2026-07-28. Stable filename: `qa-report-template.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `qa-report-template.md`.
 
 Piece-level final quality gate report. Produced by `ghostwriter-qa`.
 
@@ -53,12 +53,26 @@ Required claims need observed evidence or a stated review basis. Use Blocked whe
 | `craft-audit.md` | [Findings ready / No material findings / Not applicable / missing] | |
 | `domain-audit.md` | [Findings ready / No material findings / Not applicable / missing] | |
 | `skeptic-audit.md` | [Findings ready / No material findings / Not applicable / missing] | |
-| `claim-audit.md` | [Verified / Verified with qualifications / Not verified / Not applicable / missing] | |
+| Initial `claim-audit.md` | [Historical sibling audit / Initial verification / Not applicable / missing] | [frozen draft and source-packet identity] |
+| Current claim audit: `[exact report path]` | [Verified / Verified with qualifications / Not verified / Blocked / stale / Not applicable / missing] | [candidate and source-packet identity; any later unresolved pass] |
 | `revision-brief.md` | [Ready for one rewrite / Not applicable / missing / blocked] | |
 | `copyedit-report.md` | [Copyedited / Copyedited with claim-change warnings / Not applicable / missing] | |
 | `metrics.md` | [Current / stale / missing / not applicable] | |
 
 <!-- </status_inputs> -->
+
+<!-- <verification_history required="true"> -->
+## Verification history
+
+- Initial sibling audit: `[exact report path recorded in revision-brief.md / Not applicable]`
+- Initial audit identity matches all sibling lenses: `[Yes / No / Not applicable; evidence]`
+- Current verification report: `[exact claim-audit filename / Not applicable]`
+- Current candidate and source packet: `[paths, versions, SHA-256 values or unavailable reasons]`
+- Relation to verified snapshot: `[Exact match / Mechanical edits only, with comparison / Material change / Unknown]`
+- Later failed, blocked, or stale passes: `[None / exact report paths and unresolved issues]`
+
+Use the initial report to establish the sibling-audit history. Use the report applicable to the current candidate and source packet to establish current verification. Missing identity evidence or an unresolved later pass blocks a current verified status.
+<!-- </verification_history> -->
 
 <!-- <gate_results required="true"> -->
 ## Gate results
@@ -70,8 +84,8 @@ Required claims need observed evidence or a stated review basis. Use Blocked whe
 | Brand context | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [candidate excerpt and context reference] | [finding] | [none / module] |
 | Claims policy | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [candidate claim and policy/source reference] | [finding] | [none / module] |
 | Style, audience, format | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [candidate evidence and brief reference or review basis] | [finding] | [none / module] |
-| Betterwords | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [exact excerpt, rule reference, or clean check] | [finding] | [none / module] |
-| Verification status | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [claim audit tied to candidate version] | [finding] | [none / module] |
+| Betterwords | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [full-deliverable editorial review basis and relevant rule references; reading coverage recorded separately] | [finding or supported clean review] | [none / module] |
+| Verification status | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [current report and draft/source identities from verification history] | [finding] | [none / module] |
 | Copyedit status | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [copyedit report and warning status] | [finding] | [none / module] |
 | Duplication | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [comparison result and corpus scope] | [finding] | [none / module] |
 | Metrics | Pass / Pass with qualifications / Fail / Blocked / Not applicable / Waived by user | [measured value and counted scope] | [finding] | [none / module] |

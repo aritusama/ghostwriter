@@ -13,29 +13,31 @@ Do not use it for ordinary conversation, code implementation, debugging, or expl
 
 Load the stable base files first:
 
-- `../../references/core/betterwords.md`
-- `../../references/core/straightwords.md`
-- `../../references/orchestrator/ghostwriter.md`
+- `./references/core/betterwords.md`
+- `./references/core/straightwords.md`
+- `./references/orchestrator/ghostwriter.md`
+
+Read the complete current Betterwords core before producing or auditing text, including operating notes, all numbered rules, and final self-check. Recover omitted or truncated portions in consecutive chunks first; summaries, head-and-tail excerpts, search hits, and remembered rules are insufficient. Reload after context loss or version changes when needed. Consider every rule under the task, format, and precedence, apply it while writing, and review the complete deliverable. Mechanical checks cannot establish editorial compliance.
 
 Then load only the module files needed for the active task:
 
-- Style onboarding: `../../references/modules/ghostwriter-style.md`
-- Audience onboarding: `../../references/modules/ghostwriter-audience.md`
-- Format onboarding: `../../references/modules/ghostwriter-format.md`
-- Technical English for procedures, manuals, and factual technical documentation: `../../references/core/technicalwords.md`
-- Full ASD-STE100 review when explicitly required: `../../references/modules/ghostwriter-ste.md`
-- Brand context and claims policy: `../../references/modules/ghostwriter-brand.md`
-- Workflow recipes: `../../references/modules/ghostwriter-workflow.md`
-- Sources: `../../references/modules/ghostwriter-sources.md`
-- Planning: `../../references/modules/ghostwriter-plan.md`
-- Drafting: `../../references/modules/ghostwriter-draft.md`
-- Verification: `../../references/modules/ghostwriter-verify.md`
-- Independent Craft, Domain, and Skeptic audits: `../../references/modules/ghostwriter-editorial-audit.md`
-- Copyediting: `../../references/modules/ghostwriter-copyedit.md`
-- Final QA: `../../references/modules/ghostwriter-qa.md`
-- Post-edit learning: `../../references/modules/ghosteditor.md`
+- Style onboarding: `./references/modules/ghostwriter-style.md`
+- Audience onboarding: `./references/modules/ghostwriter-audience.md`
+- Format onboarding: `./references/modules/ghostwriter-format.md`
+- Technical English for procedures, manuals, and factual technical documentation: `./references/core/technicalwords.md`
+- Full ASD-STE100 review when explicitly required: `./references/modules/ghostwriter-ste.md`
+- Brand context and claims policy: `./references/modules/ghostwriter-brand.md`
+- Workflow recipes: `./references/modules/ghostwriter-workflow.md`
+- Sources: `./references/modules/ghostwriter-sources.md`
+- Planning: `./references/modules/ghostwriter-plan.md`
+- Drafting: `./references/modules/ghostwriter-draft.md`
+- Verification: `./references/modules/ghostwriter-verify.md`
+- Independent Craft, Domain, and Skeptic audits: `./references/modules/ghostwriter-editorial-audit.md`
+- Copyediting: `./references/modules/ghostwriter-copyedit.md`
+- Final QA: `./references/modules/ghostwriter-qa.md`
+- Post-edit learning: `./references/modules/ghosteditor.md`
 
-Templates live in `../../references/templates/`. Load the relevant template only when producing that artifact.
+Templates live in `./references/templates/`. Load the relevant template only when producing that artifact.
 
 ## Workflow
 

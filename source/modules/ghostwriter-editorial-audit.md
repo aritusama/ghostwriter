@@ -1,6 +1,6 @@
-<module name="ghostwriter-editorial-audit" role="independent-editorial-auditor" version="0.1" last_updated="2026-07-17">
+<module name="ghostwriter-editorial-audit" role="independent-editorial-auditor" version="0.1" last_updated="2026-09-05">
 
-Version 0.1. Last updated 2026-07-17. Stable filename: `ghostwriter-editorial-audit.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `ghostwriter-editorial-audit.md`.
 
 Runs three independent editorial lenses against one frozen draft, then consolidates their findings with the claim audit into one `revision-brief.md`. It does not rewrite the piece.
 
@@ -27,6 +27,7 @@ Required for every lens session:
 - frozen draft file and stable version identifier; include SHA-256 when the environment can compute it
 - current task instruction
 - current piece folder for stream work
+- complete current `betterwords.md` for the audit text; Craft also applies it as its review lens
 
 Lens-specific inputs:
 
@@ -38,9 +39,11 @@ Required for consolidation:
 - `craft-audit.md`
 - `domain-audit.md`
 - `skeptic-audit.md`
-- `claim-audit.md` when verification is required
+- the exact initial sibling claim audit when verification is required (`claim-audit.md`, or its recorded later pass number when history already exists)
 - the frozen draft identity used by every audit
 - current task and applicable source, brand, claims, audience, style, and format constraints
+
+Read all Betterwords operating notes, numbered rules, and the final self-check before producing editorial findings. Recover omitted or truncated portions first and reload lost context when needed. Apply the rules contextually within the assigned lens; preserve lens isolation. Review the actual draft and findings. A rule count, keyword scan, or stated reading record cannot establish editorial quality.
 
 </inputs>
 
@@ -82,8 +85,8 @@ Required for consolidation:
 <consolidation_process>
 
 1. Run consolidation in a new session after all required audits finish.
-2. Confirm that every audit targets the same frozen draft. Block on identity mismatch.
-3. Import every required claim fix from `claim-audit.md`; editorial lenses cannot overrule source truth.
+2. Confirm that every audit targets the same frozen draft. Block on identity mismatch. Record the exact initial sibling claim-audit path and its frozen draft/source identities in the revision brief; preserve that report when later verification passes run.
+3. Import every required claim fix from that initial sibling claim audit; editorial lenses cannot overrule source truth.
 4. Deduplicate overlapping findings while preserving their source IDs.
 5. Resolve compatible findings into one instruction. Surface real conflicts instead of averaging them.
 6. Apply precedence: truth and source status -> current user task -> claims policy -> brand context -> format, audience, and style -> editorial preferences.
@@ -145,4 +148,3 @@ Consolidation session:
 </self_check>
 
 </module>
-

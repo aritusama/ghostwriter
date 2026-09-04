@@ -1,6 +1,6 @@
-<!-- <artifact type="claim-audit" state="piece" version="0.1" last_updated="2026-07-17"> -->
+<!-- <artifact type="claim-audit" state="piece" version="0.1" last_updated="2026-09-05"> -->
 
-Version 0.1. Last updated 2026-07-17. Stable filename: `claim-audit-template.md`.
+Version 0.1. Last updated 2026-09-05. Stable filename: `claim-audit-template.md`.
 
 Output of `ghostwriter-verify`. Audits material claims in a draft against the source packet.
 
@@ -23,13 +23,28 @@ Output of `ghostwriter-verify`. Audits material claims in a draft against the so
 
 <!-- <update_rule> -->
 ## Update rule
-Piece artifact. Do not treat audit conclusions as durable stream rules without user approval.
+Append-only piece evidence. Use `claim-audit.md` for pass 001 and `claim-audit-NNN.md` for later passes. Never overwrite an earlier report or its snapshots. Do not treat audit conclusions as durable stream rules without user approval.
 <!-- </update_rule> -->
 
 <!-- <applies_to required="true"> -->
 ## Applies to
 [Frozen draft file/version, SHA-256 when available, source packet version, date.]
 <!-- </applies_to> -->
+
+<!-- <audit_identity required="true"> -->
+## Audit identity
+
+- Pass ID: `[001 / 002 / ...; next unused number]`
+- Report path: `[claim-audit.md / claim-audit-NNN.md]`
+- Purpose: `[Initial sibling audit / Initial verification / Post-rewrite / Post-copyedit / Source update]`
+- Frozen draft: `[verification/NNN/draft.md]`
+- Draft version and SHA-256: `[version; digest or explicit unavailable reason]`
+- Frozen source packet: `[verification/NNN/source-packet.md / Absent in Light mode]`
+- Source-packet version and SHA-256: `[version; digest or explicit unavailable reason]`
+- Preceding audit: `[exact report path / None]`
+
+The verdict covers these snapshots. Hash their exact saved bytes without normalization. Record changed evidence as well as changed wording when deciding what to recheck.
+<!-- </audit_identity> -->
 
 <!-- <piece_storage required="true"> -->
 ## Piece storage
@@ -119,4 +134,3 @@ Initial / Audit-only sibling pass / Re-verification after consolidated rewrite /
 <!-- </change_log> -->
 
 <!-- </artifact> -->
-

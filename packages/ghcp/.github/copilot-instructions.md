@@ -7,7 +7,7 @@ This workspace contains the Ghostwriter writing system as Agent Skills.
 - Use `betterwords` for one-off drafting, rewriting, line editing, or writing-pattern audits when stream state, sources, and Ghostwriter gates are unnecessary. Audit findings quote exact excerpts, cite the rule and named pattern, propose concise corrections, and do not infer authorship.
 - Use `technicalwords` for procedures, manuals, instructions, troubleshooting, specifications, and factual technical descriptions. Its lightweight profile is the default. Add `ghostwriter-ste.md` and the official standard only when ASD-STE100 compliance under Ghostwriter controls is explicit.
 - Use `straightwords` only when the user explicitly asks for that conversational register.
-- Do not load the whole Ghostwriter reference set by default. Follow each skill's progressive loading instructions.
+- Select Ghostwriter modules for the active task. Read the Betterwords core completely before drafting, editing, or auditing; recover omitted sections and restore lost context before work. Consider every rule, apply it contextually while writing, and review the entire deliverable. A selected checklist or mechanical scan cannot replace this editorial work.
 - Source truth beats style. Do not polish weak evidence into a stronger claim.
 - Ask before updating durable stream artifacts such as `style.md`, `audience.md`, `format.md`, `brand-context.md`, `claims-policy.md`, `learnings.md`, `source-policy.md`, or workflow recipes.
 - Default to one project = one stream. Do not read another stream's files as reference unless the user explicitly approves cross-stream derivation.

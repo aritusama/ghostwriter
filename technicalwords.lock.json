@@ -1,11 +1,19 @@
 {
   "name": "technicalwords",
   "source": "https://github.com/aritusama/technicalwords",
+  "snapshot_kind": "release",
   "tag": "v1.0.0",
-  "version": "1.0.0",
   "commit": "bd81a81d28bd8bdd031db186e5cf5ef91ca6db49",
+  "version": "1.0.0",
   "sha256": "47609ff2e7391a023872a07ad0fa0c5ba00d55414da8b39d5324d5a4b55622a8",
   "source_file": "technicalwords.md",
-  "synced_at": "2026-07-31",
-  "policy": "The standalone technicalwords repository is the source of truth. Ghostwriter vendors a pinned snapshot and must not edit bundled Technicalwords copies directly."
+  "files": {
+    "technicalwords.md": "47609ff2e7391a023872a07ad0fa0c5ba00d55414da8b39d5324d5a4b55622a8",
+    "skills/technicalwords/SKILL.md": "6f89bbe8fdfce01fb4d69f94e3ed4afe275bf17dd7c62a29d3b0a6df23d0fb27",
+    "skills/technicalwords/references/asd-ste100-review.md": "cf27a9edb3453315f58e743afdbd1f762256a1edabfa21dca0f159a01c2d0ae5",
+    "skills/technicalwords/agents/openai.yaml": "dcc9671113c459280991962b1cf0ca32955fa6d05cba01d0cd4b7d1d2d1b3d03"
+  },
+  "hash_format": "UTF-8 without BOM, LF line endings",
+  "synced_at": "2026-09-05",
+  "policy": "Standalone repository is authoritative. Release pins use exact tags; unpublished snapshots record a base commit and content hashes. Never edit bundled copies directly."
 }
